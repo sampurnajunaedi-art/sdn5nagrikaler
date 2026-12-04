@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDN 5 Nagrikaler Purwakarta | Portal Resmi Sekolah (sdn5nagrikaler.sch.id)</title>
+    <meta name="description" content="Portal resmi SDN 5 Nagrikaler Kabupaten Purwakarta. Sekolah Dasar Negeri unggul, berkarakter tangguh, literat, dan berbudaya.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060c1a',
+                            900: '#0b152c',
+                            800: '#112244',
+                            700: '#1a3365',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-header {
+            background: rgba(6, 12, 26, 0.92);
+            backdrop-filter: blur(12px);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-bg {
+            background-color: #060c1a;
+            background-image: 
+                radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 15% 80%, rgba(30, 58, 138, 0.38) 0%, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-400 selection:text-navy-950">
+
+    <!-- TOP BAR INFO RESMI .SCH.ID -->
+    <div class="bg-navy-950 text-slate-300 text-xs py-2 border-b border-slate-800/80 hidden sm:block">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <div class="flex items-center gap-6">
+                <span class="flex items-center gap-1.5"><i data-lucide="globe" class="w-3.5 h-3.5 text-amber-400"></i> Portal Resmi: <strong class="text-white">sdn5nagrikaler.sch.id</strong></span>
+                <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i> Kel. Nagrikaler, Kec. Purwakarta, Kab. Purwakarta</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-emerald-400 font-semibold flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Tahun Ajaran 2026/2027
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR UTAMA -->
+    <header class="sticky top-0 w-full z-50 glass-header border-b border-slate-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Identitas Sekolah -->
+                <a href="#beranda" class="flex items-center gap-3.5 group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-navy-950 flex flex-col items-center justify-center font-extrabold shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
+                        <span class="text-xs leading-none">SDN</span>
+                        <span class="text-lg leading-none">05</span>
+                    </div>
+                    <div>
+                        <span class="block font-extrabold text-lg tracking-tight text-white">SDN 5 NAGRIKALER</span>
+                        <span class="block text-[11px] font-medium text-amber-400 tracking-wider uppercase">Purwakarta • Jawa Barat</span>
+                    </div>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-300">
+                    <a href="#beranda" class="hover:text-amber-400 transition">Beranda</a>
+                    <a href="#profil" class="hover:text-amber-400 transition">Profil & Sambutan</a>
+                    <a href="#akademik" class="hover:text-amber-400 transition">Akademik & Jadwal</a>
+                    <a href="#ekskul" class="hover:text-amber-400 transition">Ekstrakurikuler</a>
+                    <a href="#direktori" class="hover:text-amber-400 transition">Direktori Guru</a>
+                    <a href="#berita" class="hover:text-amber-400 transition">Berita</a>
+                </nav>
+
+                <!-- Tombol Aksi -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <button onclick="openModal('modal-spmb')" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs tracking-wide shadow-md transition flex items-center gap-2">
+                        <i data-lucide="graduation-cap" class="w-4 h-4"></i> INFO SPMB
+                    </button>
+                    <button id="mobile-btn" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-navy-800" aria-label="Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger -->
+                <button id="mobile-btn-xs" class="sm:hidden p-2 rounded-lg text-slate-300 hover:bg-navy-800" aria-label="Menu Mobile">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#beranda" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-navy-800 hover:text-amber-400">Beranda</a>
+            <a href="#profil" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-navy-800 hover:text-amber-400">Profil & Sambutan</a>
+            <a href="#akademik" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-navy-800 hover:text-amber-400">Akademik & Jadwal</a>
+            <a href="#ekskul" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-navy-800 hover:text-amber-400">Ekstrakurikuler</a>
+            <a href="#direktori" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-navy-800 hover:text-amber-400">Direktori Guru</a>
+            <a href="#berita" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-200 hover:bg-navy-800 hover:text-amber-400">Berita & Kegiatan</a>
+            <button onclick="openModal('modal-spmb')" class="w-full mt-2 py-3 rounded-xl bg-amber-400 text-navy-950 font-extrabold text-xs">
+                INFORMASI PENERIMAAN MURID BARU (SPMB)
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="hero-bg text-white py-20 lg:py-28 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-800/90 border border-amber-400/30 text-amber-300 text-xs font-bold tracking-wide">
+                        <i data-lucide="award" class="w-4 h-4 text-amber-400"></i> Terakreditasi A • Kurikulum Merdeka
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+                        Mencetak Generasi <span class="gold-gradient-text">Cerdas, Literat,</span> & Berkarakter Tangguh
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Selamat datang di situs resmi <strong>SDN 5 Nagrikaler Purwakarta</strong>. Kami menghadirkan ekosistem pendidikan dasar yang aman, menyenangkan, dan adaptif terhadap perkembangan teknologi serta kearifan budaya Sunda.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="#akademik" class="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition flex items-center gap-2">
+                            Lihat Agenda Akademik <i data-lucide="calendar" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#profil" class="px-6 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-700 text-white font-semibold text-sm transition">
+                            Profil & Visi Misi
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Panel Interaktif Sekolah -->
+                <div class="lg:col-span-5">
+                    <div class="bg-navy-900/90 border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                            <div>
+                                <span class="text-xs text-amber-400 font-bold uppercase tracking-wider">Identitas Satuan Pendidikan</span>
+                                <h2 class="text-lg font-extrabold text-white mt-0.5">SD Negeri 5 Nagrikaler</h2>
+                            </div>
+                            <span class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold">Negeri</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-800">
+                                <span class="text-2xl font-extrabold text-amber-400 block">12</span>
+                                <span class="text-xs text-slate-400">Rombongan Belajar</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-800">
+                                <span class="text-2xl font-extrabold text-white block">360+</span>
+                                <span class="text-xs text-slate-400">Peserta Didik Aktif</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-800">
+                                <span class="text-2xl font-extrabold text-emerald-400 block">10</span>
+                                <span class="text-xs text-slate-400">Muatan Pelajaran</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-navy-950/80 border border-slate-800">
+                                <span class="text-2xl font-extrabold text-sky-400 block">A</span>
+                                <span class="text-xs text-slate-400">Peringkat Akreditasi</span>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-gradient-to-r from-navy-800 to-navy-900 border border-amber-400/20 flex items-center justify-between gap-3">
+                            <div class="text-xs">
+                                <strong class="text-amber-300 block">Agenda Evaluasi Akademik:</strong>
+                                <span class="text-slate-300">Sumatif Akhir Semester (SAS) I Tahun Ajaran 2026/2027.</span>
+                            </div>
+                            <a href="#akademik" class="shrink-0 p-2.5 rounded-xl bg-amber-400 text-navy-950 hover:bg-amber-300 transition" title="Cek Jadwal">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAMBUTAN KEPALA SEKOLAH & TAB PROFIL -->
+    <section id="profil" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+            <!-- Kartu Kepala Sekolah -->
+            <div class="lg:col-span-4 bg-navy-900 text-white rounded-3xl p-7 shadow-xl border border-slate-800">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-navy-950 flex items-center justify-center mb-5 shadow-md">
+                    <i data-lucide="user-check" class="w-8 h-8"></i>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Kepala Sekolah</span>
+                <h3 class="text-xl font-extrabold mt-1">Nurhayati, S.Pd., M.Pd.</h3>
+                <p class="text-xs text-slate-400 mt-1 mb-5">SDN 5 Nagrikaler Purwakarta</p>
+                <blockquote class="text-sm text-slate-300 italic leading-relaxed border-l-2 border-amber-400 pl-4">
+                    "Portal resmi ini hadir sebagai jembatan informasi transparan antara sekolah, orang tua, dan masyarakat. Bersama, kita wujudkan pembiasaan anak tangguh yang berakhlak mulia dan siap menyongsong masa depan."
+                </blockquote>
+            </div>
+
+            <!-- Tab Interaktif Visi Misi & Fasilitas -->
+            <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-wrap gap-2 border-b border-slate-100 pb-5 mb-6">
+                    <button onclick="switchTab('tab-visi', this)" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-navy-900 text-amber-400 transition">
+                        Visi & Misi Sekolah
+                    </button>
+                    <button onclick="switchTab('tab-karakter', this)" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        Program Karakter & Literasi
+                    </button>
+                    <button onclick="switchTab('tab-denah', this)" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        Sarana & Denah Lingkungan
+                    </button>
+                </div>
+
+                <!-- Konten Tab 1 -->
+                <div id="tab-visi" class="tab-content space-y-6">
+                    <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200/80">
+                        <h4 class="font-extrabold text-navy-950 text-base mb-2 flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-amber-600"></i> Visi SDN 5 Nagrikaler
+                        </h4>
+                        <p class="text-sm text-slate-800 font-medium leading-relaxed">
+                            "Terwujudnya Peserta Didik yang Beriman, Bertakwa, Berakhlak Mulia, Cerdas, Literat, Mandiri, serta Berwawasan Lingkungan dan Budaya Sunda."
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-navy-950 text-base mb-3">Misi Strategis</h4>
+                        <div class="grid sm:grid-cols-2 gap-3 text-xs text-slate-700">
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex gap-3">
+                                <span class="font-extrabold text-amber-600">01</span>
+                                <span>Mengintegrasikan nilai keagamaan dan Profil Pelajar Pancasila dalam setiap aktivitas sekolah.</span>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex gap-3">
+                                <span class="font-extrabold text-amber-600">02</span>
+                                <span>Meningkatkan kecakapan literasi membaca, menulis kreatif, dan numerasi berbasis pemecahan masalah.</span>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex gap-3">
+                                <span class="font-extrabold text-amber-600">03</span>
+                                <span>Mengembangkan potensi bahasa Inggris, seni, olahraga, dan kearifan lokal Tatanen di Bale Atikan.</span>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex gap-3">
+                                <span class="font-extrabold text-amber-600">04</span>
+                                <span>Membangun sinergi harmonis antara pendidik, komite sekolah, dan orang tua peserta didik.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konten Tab 2 -->
+                <div id="tab-karakter" class="tab-content hidden grid sm:grid-cols-3 gap-4">
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
+                        <i data-lucide="shield" class="w-7 h-7 text-navy-800 mb-3"></i>
+                        <h4 class="font-extrabold text-sm text-navy-950 mb-1.5">Karakter Anak Tangguh</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Pembiasaan disiplin waktu, tanggung jawab pribadi, empati terhadap sesama, dan keberanian tampil positif.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
+                        <i data-lucide="book-open-check" class="w-7 h-7 text-amber-600 mb-3"></i>
+                        <h4 class="font-extrabold text-sm text-navy-950 mb-1.5">Antologi & Pojok Baca</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Budaya membaca 15 menit sebelum belajar serta penerbitan buku kumpulan cerpen dan puisi karya siswa.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/70">
+                        <i data-lucide="sprout" class="w-7 h-7 text-emerald-600 mb-3"></i>
+                        <h4 class="font-extrabold text-sm text-navy-950 mb-1.5">Tatanen di Bale Atikan</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Edukasi ekologi khas Purwakarta untuk menumbuhkan kepedulian siswa terhadap kelestarian lingkungan.</p>
+                    </div>
+                </div>
+
+                <!-- Konten Tab 3 -->
+                <div id="tab-denah" class="tab-content hidden space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4 text-xs">
+                        <div class="p-4 rounded-xl border border-slate-200 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-navy-900 text-amber-400 flex items-center justify-center shrink-0"><i data-lucide="door-open" class="w-5 h-5"></i></div>
+                            <div>
+                                <strong class="text-slate-900 block">Ruang Kelas 1 – 6</strong>
+                                <span class="text-slate-500">12 ruang belajar nyaman dengan ventilasi & pencahayaan optimal</span>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl border border-slate-200 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-navy-900 text-amber-400 flex items-center justify-center shrink-0"><i data-lucide="library" class="w-5 h-5"></i></div>
+                            <div>
+                                <strong class="text-slate-900 block">Perpustakaan & Ruang Guru</strong>
+                                <span class="text-slate-500">Pusat sumber belajar & layanan administrasi akademik</span>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl border border-slate-200 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-navy-900 text-amber-400 flex items-center justify-center shrink-0"><i data-lucide="flag" class="w-5 h-5"></i></div>
+                            <div>
+                                <strong class="text-slate-900 block">Lapangan Utama Sekolah</strong>
+                                <span class="text-slate-500">Area upacara bendera, senam pagi, dan olahraga siswa</span>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl border border-slate-200 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-navy-900 text-amber-400 flex items-center justify-center shrink-0"><i data-lucide="heart-handshake" class="w-5 h-5"></i></div>
+                            <div>
+                                <strong class="text-slate-900 block">Mushola, UKS & Sanitasi</strong>
+                                <span class="text-slate-500">Sarana ibadah, kesehatan sekolah, dan area cuci tangan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AKADEMIK & JADWAL INTERAKTIF -->
+    <section id="akademik" class="py-20 bg-navy-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-amber-400 font-bold text-xs uppercase tracking-wider">Informasi Akademik</span>
+                    <h2 class="font-serif text-3xl font-extrabold mt-1">Struktur Mata Pelajaran & Jadwal SAS</h2>
+                </div>
+                <!-- Selector Kelas Jadwal -->
+                <div class="flex items-center gap-2 bg-navy-900 p-1.5 rounded-xl border border-slate-800">
+                    <button onclick="switchSchedule('kelas-atas', this)" class="sched-btn px-4 py-2 rounded-lg text-xs font-extrabold bg-amber-400 text-navy-950 transition">Jadwal SAS Kelas 6</button>
+                    <button onclick="switchSchedule('mapel-umum', this)" class="sched-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">Daftar 10 Mapel</button>
+                </div>
+            </div>
+
+            <!-- Tabel Jadwal SAS -->
+            <div id="kelas-atas" class="sched-panel bg-navy-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+                <div class="p-5 sm:p-6 bg-navy-800/70 border-b border-slate-800 flex flex-wrap justify-between items-center gap-2">
+                    <div>
+                        <h3 class="font-extrabold text-base text-amber-400">Jadwal Sumatif Akhir Semester (SAS) I — Kelas 6</h3>
+                        <p class="text-xs text-slate-300">Tahun Ajaran 2026/2027 • Alokasi Waktu 90 Menit per Sesi</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30 text-xs font-semibold">30 Nov – 4 Des 2026</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-navy-950 text-slate-400 uppercase text-[11px] tracking-wider">
+                            <tr>
+                                <th class="py-4 px-5">Hari / Tanggal</th>
+                                <th class="py-4 px-5">Sesi 1 (06.30–08.00)</th>
+                                <th class="py-4 px-5">Sesi 2 (08.00–09.30)</th>
+                                <th class="py-4 px-5">Sesi 3 (09.30–11.00)</th>
+                                <th class="py-4 px-5">Sesi 4 (11.00–12.30)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 text-slate-200">
+                            <tr class="hover:bg-navy-800/40">
+                                <td class="py-4 px-5 font-bold text-amber-400">Senin, 30 Nov</td>
+                                <td class="py-4 px-5">Pend. Agama Islam (PAI)</td>
+                                <td class="py-4 px-5">Pendidikan Pancasila</td>
+                                <td class="py-4 px-5 text-slate-500">—</td>
+                                <td class="py-4 px-5 text-slate-500">—</td>
+                            </tr>
+                            <tr class="hover:bg-navy-800/40">
+                                <td class="py-4 px-5 font-bold text-amber-400">Selasa, 1 Des</td>
+                                <td class="py-4 px-5">Bahasa Indonesia</td>
+                                <td class="py-4 px-5">IPAS</td>
+                                <td class="py-4 px-5 text-slate-500">—</td>
+                                <td class="py-4 px-5 text-slate-500">—</td>
+                            </tr>
+                            <tr class="hover:bg-navy-800/40">
+                                <td class="py-4 px-5 font-bold text-amber-400">Rabu, 2 Des</td>
+                                <td class="py-4 px-5">Matematika</td>
+                                <td class="py-4 px-5">Bahasa Sunda</td>
+                                <td class="py-4 px-5 text-slate-500">—</td>
+                                <td class="py-4 px-5 text-slate-500">—</td>
+                            </tr>
+                            <tr class="hover:bg-navy-800/40">
+                                <td class="py-4 px-5 font-bold text-amber-400">Kamis, 3 Des</td>
+                                <td class="py-4 px-5">PJOK</td>
+                                <td class="py-4 px-5">Bahasa Inggris</td>
+                                <td class="py-4 px-5 text-slate-500">—</td>
+                                <td class="py-4 px-5 text-slate-500">—</td>
+                            </tr>
+                            <tr class="hover:bg-navy-800/40">
+                                <td class="py-4 px-5 font-bold text-amber-400">Jumat, 4 Des</td>
+                                <td class="py-4 px-5">Seni Budaya (SBdP)</td>
+                                <td class="py-4 px-5">TDBA (Muatan Lokal)</td>
+                                <td class="py-4 px-5 text-slate-500">—</td>
+                                <td class="py-4 px-5 text-slate-500">—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Daftar 10 Mata Pelajaran -->
+            <div id="mapel-umum" class="sched-panel hidden grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="p-4 rounded-2xl bg-navy-900 border border-slate-800"><span class="text-amber-400 font-bold text-xs">01</span><h4 class="font-bold text-sm mt-1">Pendidikan Agama (PAI)</h4></div>
+                <div class="p-4 rounded-2xl bg-navy-900 border border-slate-800"><span class="text-amber-400 font-bold text-xs">02</span><h4 class="font-bold text-sm mt-1">Pendidikan Pancasila</h4></div>
+                <div class="p-4 rounded-2xl bg-navy-900 border border-slate-800"><span class="text-amber-400 font-bold text-xs">03</span><h4 class="font-bold text-sm mt-1">Bahasa Indonesia</h4></div>
+                <div class="p-4 rounded-2xl bg-navy-900 border border-slate-800"><span class="text-amber-400 font-bold text-xs">04</span><h4 class="font-bold text-sm mt-1">Matematika</h4></div>
+                <div class="p-4 rounded-2xl bg-navy-900 border border-slate-800"><span class="text-amber-400 font-bold text-xs">05</span><h4 class="font-bold text-sm mt-1">IPAS (Sains & Sosial)</h4></div>
+                <div class="p-4 rounded-2xl bg-navy-900 border border-slate-800"><span class="text-amber-400 font-bold text-xs">06</span><h4 class="font-bold text-sm mt-1">Bahasa Inggris</h4></div>
+                <div class="p-4 rounded-2xl bg-navy-900 border border-slate-800"><span class="text-amber-400 font-bold text-xs">07</span><h4 class="font-bold text-sm mt-1">Bahasa Sunda</h4></div>
+                <div class="p-4 rounded-2xl bg-navy-900 border border-slate-800"><span class="text-amber-400 font-bold text-xs">08</span><h4 class="font-bold text-sm mt-1">PJOK</h4></div>
+                <div class="p-4 rounded-2xl bg-navy-900 border border-slate-800"><span class="text-amber-400 font-bold text-xs">09</span><h4 class="font-bold text-sm mt-1">Seni Budaya (SBdP)</h4></div>
+                <div class="p-4 rounded-2xl bg-navy-900 border border-slate-800"><span class="text-amber-400 font-bold text-xs">10</span><h4 class="font-bold text-sm mt-1">TDBA (Tatanen di Bale Atikan)</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EKSTRAKURIKULER & FILTER -->
+    <section id="ekskul" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+                <span class="text-amber-600 font-extrabold text-xs uppercase tracking-wider">Minat & Bakat</span>
+                <h2 class="font-serif text-3xl font-extrabold text-navy-950 mt-1">Program Ekstrakurikuler</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterEkskul('all', this)" class="ekskul-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-navy-900 text-amber-400 transition">Semua</button>
+                <button onclick="filterEkskul('bahasa', this)" class="ekskul-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">Bahasa & Literasi</button>
+                <button onclick="filterEkskul('karakter', this)" class="ekskul-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">Kepanduan & Seni</button>
+                <button onclick="filterEkskul('olahraga', this)" class="ekskul-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">Olahraga</button>
+            </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="ekskul-item bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 transition" data-cat="bahasa">
+                <div class="w-12 h-12 rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center mb-4">
+                    <i data-lucide="languages" class="w-6 h-6"></i>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amber-800">Sabtu • 08.00 WIB</span>
+                <h3 class="font-extrabold text-lg text-navy-950 mt-3 mb-2">English Club</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Pembinaan komunikasi Bahasa Inggris aktif, <em>storytelling</em>, permainan kosakata, dan persiapan kompetisi bahasa.</p>
+            </div>
+
+            <div class="ekskul-item bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 transition" data-cat="karakter">
+                <div class="w-12 h-12 rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center mb-4">
+                    <i data-lucide="compass" class="w-6 h-6"></i>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Ekskul Wajib</span>
+                <h3 class="font-extrabold text-lg text-navy-950 mt-3 mb-2">Gerakan Pramuka</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Membentuk kemandirian, kedisiplinan, jiwa kepemimpinan, dan solidaritas regu pada Siaga dan Penggalang.</p>
+            </div>
+
+            <div class="ekskul-item bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 transition" data-cat="bahasa">
+                <div class="w-12 h-12 rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center mb-4">
+                    <i data-lucide="feather" class="w-6 h-6"></i>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-blue-100 text-blue-800">Klub Sastra</span>
+                <h3 class="font-extrabold text-lg text-navy-950 mt-3 mb-2">Klinik Cerpen & Puisi</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Pendampingan menulis kreatif bagi siswa untuk melahirkan karya antologi sastra anak tingkat sekolah.</p>
+            </div>
+
+            <div class="ekskul-item bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:border-amber-400 transition" data-cat="olahraga">
+                <div class="w-12 h-12 rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center mb-4">
+                    <i data-lucide="trophy" class="w-6 h-6"></i>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800">Kebugaran</span>
+                <h3 class="font-extrabold text-lg text-navy-950 mt-3 mb-2">Olahraga & Atletik</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Latihan kebugaran jasmani, permainan bola kecil/besar, dan pembinaan atlet muda menuju ajang O2SN.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIREKTORI PENDIDIK (DENGAN PENCARIAN LANGSUNG) -->
+    <section id="direktori" class="py-20 bg-slate-100 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-amber-600 font-extrabold text-xs uppercase tracking-wider">Tenaga Pendidik</span>
+                    <h2 class="font-serif text-3xl font-extrabold text-navy-950 mt-1">Direktori Pimpinan & Guru</h2>
+                </div>
+                <div class="relative w-full sm:w-72">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+                    <input type="text" id="search-guru" onkeyup="searchGuru()" placeholder="Cari nama atau jabatan..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-xs focus:outline-none focus:border-navy-800">
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" id="guru-list">
+                <div class="guru-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <span class="text-[11px] font-bold text-amber-600 uppercase">Kepala Sekolah</span>
+                    <h4 class="font-extrabold text-navy-950 text-sm mt-1">Nurhayati, S.Pd., M.Pd.</h4>
+                    <p class="text-xs text-slate-500 mt-1">Pimpinan Satuan Pendidikan</p>
+                </div>
+                <div class="guru-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <span class="text-[11px] font-bold text-blue-700 uppercase">Guru Kelas 6B & Pembina</span>
+                    <h4 class="font-extrabold text-navy-950 text-sm mt-1">Junaedi Sampurna, S.T., S.S.</h4>
+                    <p class="text-xs text-slate-500 mt-1">Wali Kelas 6B & Pembina English Club</p>
+                </div>
+                <div class="guru-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <span class="text-[11px] font-bold text-emerald-700 uppercase">Guru Pendidikan Agama</span>
+                    <h4 class="font-extrabold text-navy-950 text-sm mt-1">Tim Guru PAI SDN 5</h4>
+                    <p class="text-xs text-slate-500 mt-1">Pembina Keagamaan & Budi Pekerti</p>
+                </div>
+                <div class="guru-card bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <span class="text-[11px] font-bold text-purple-700 uppercase">Guru PJOK & Seni</span>
+                    <h4 class="font-extrabold text-navy-950 text-sm mt-1">Tim Guru PJOK & Kesenian</h4>
+                    <p class="text-xs text-slate-500 mt-1">Pembina Olahraga & Ekstrakurikuler</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BERITA & PRESTASI -->
+    <section id="berita" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-amber-600 font-extrabold text-xs uppercase tracking-wider">Publikasi Sekolah</span>
+            <h2 class="font-serif text-3xl font-extrabold text-navy-950 mt-1">Berita & Karya Terkini</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="h-40 bg-navy-900 p-6 flex flex-col justify-between">
+                        <span class="self-start px-3 py-1 rounded-full bg-amber-400 text-navy-950 text-[11px] font-extrabold">Literasi</span>
+                        <span class="text-xs text-slate-400">November 2026</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-extrabold text-base text-navy-950 mb-2">Penerbitan Buku Antologi 30 Cerpen Karya Siswa Kelas 6B</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Kumpulan cerita pendek bertema persahabatan, keluarga, dan petualangan berhasil disusun dan dibukukan oleh peserta didik kelas 6B.</p>
+                    </div>
+                </div>
+                <div class="px-6 pb-6">
+                    <button onclick="openArticle('Penerbitan Buku Antologi 30 Cerpen Karya Siswa Kelas 6B', 'November 2026', 'Sebagai bagian dari penguatan literasi sekolah, siswa kelas 6B SDN 5 Nagrikaler berhasil merampungkan 30 naskah cerita pendek orisinal yang dibukukan dalam antologi kelas. Program ini melatih kemampuan menyusun alur cerita, ejaan Bahasa Indonesia yang baik, serta menumbuhkan kebanggaan siswa terhadap karyanya sendiri.')" class="text-navy-900 font-extrabold text-xs hover:text-amber-600 flex items-center gap-1 transition">
+                        Baca Selengkapnya <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </article>
+
+            <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="h-40 bg-navy-800 p-6 flex flex-col justify-between">
+                        <span class="self-start px-3 py-1 rounded-full bg-emerald-400 text-navy-950 text-[11px] font-extrabold">Akademik</span>
+                        <span class="text-xs text-slate-300">Desember 2026</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-extrabold text-base text-navy-950 mb-2">Pelaksanaan Sumatif Akhir Semester (SAS) I T.A. 2026/2027</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Evaluasi pembelajaran semester ganjil dilaksanakan selama lima hari berturut-turut untuk mengukur capaian kompetensi siswa.</p>
+                    </div>
+                </div>
+                <div class="px-6 pb-6">
+                    <button onclick="openArticle('Pelaksanaan Sumatif Akhir Semester (SAS) I T.A. 2026/2027', 'Desember 2026', 'Kegiatan Sumatif Akhir Semester I berlangsung mulai Senin, 30 November hingga Jumat, 4 Desember 2026. Seluruh peserta didik mengikuti ujian dengan tertib, menjunjung tinggi kejujuran, dan menerapkan pembiasaan karakter mandiri.')" class="text-navy-900 font-extrabold text-xs hover:text-amber-600 flex items-center gap-1 transition">
+                        Baca Selengkapnya <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </article>
+
+            <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="h-40 bg-navy-950 p-6 flex flex-col justify-between">
+                        <span class="self-start px-3 py-1 rounded-full bg-sky-400 text-navy-950 text-[11px] font-extrabold">Ekstrakurikuler</span>
+                        <span class="text-xs text-slate-400">Setiap Sabtu</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-extrabold text-base text-navy-950 mb-2">Program Akhir Pekan English Club SDN 5 Nagrikaler</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Latihan rutin setiap hari Sabtu pukul 08.00 WIB mengasah keberanian siswa berbicara dalam Bahasa Inggris sejak dini.</p>
+                    </div>
+                </div>
+                <div class="px-6 pb-6">
+                    <button onclick="openArticle('Program Akhir Pekan English Club SDN 5 Nagrikaler', 'Tahun Ajaran 2026/2027', 'Ekstrakurikuler English Club hadir setiap Sabtu pagi mulai pukul 08.00 WIB. Dengan pendekatan permainan interaktif dan dialog sehari-hari, siswa diajak mengenal kosakata baru dan melatih pelafalan Bahasa Inggris secara menyenangkan.')" class="text-navy-900 font-extrabold text-xs hover:text-amber-600 flex items-center gap-1 transition">
+                        Baca Selengkapnya <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- FOOTER & KONTAK RESMI -->
+    <footer class="bg-navy-950 text-slate-300 pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10 pb-12 border-b border-slate-800/80">
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-400 text-navy-950 flex items-center justify-center font-extrabold">05</div>
+                    <span class="font-extrabold text-white text-lg">SDN 5 NAGRIKALER</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Lembaga pendidikan dasar negeri di bawah naungan Dinas Pendidikan Kabupaten Purwakarta, berkomitmen mewujudkan pendidikan bermutu dan ramah anak.
+                </p>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <h4 class="font-extrabold text-white uppercase tracking-wider text-sm">Kontak & Lokasi</h4>
+                <p class="flex items-start gap-2.5 text-slate-400">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                    Kelurahan Nagrikaler, Kecamatan Purwakarta, Kabupaten Purwakarta, Jawa Barat 41115
+                </p>
+                <p class="flex items-center gap-2.5 text-slate-400">
+                    <i data-lucide="mail" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                    admin@sdn5nagrikaler.sch.id
+                </p>
+                <p class="flex items-center gap-2.5 text-slate-400">
+                    <i data-lucide="clock" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                    Senin – Sabtu | 06.30 – 13.00 WIB
+                </p>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="font-extrabold text-white uppercase tracking-wider text-sm">Layanan Orang Tua</h4>
+                <form onsubmit="sendWhatsAppMsg(event)" class="space-y-2.5">
+                    <input type="text" id="wa-nama" required placeholder="Nama Orang Tua / Wali" class="w-full px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-400">
+                    <input type="text" id="wa-pesan" required placeholder="Tulis pertanyaan singkat..." class="w-full px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-400">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> Kirim Pesan Layanan
+                    </button>
+                </form>
+                <p id="wa-notif" class="hidden text-[11px] text-emerald-400">Pesan berhasil dicatat untuk layanan informasi sekolah.</p>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+            <p>&copy; 2026 SDN 5 Nagrikaler Purwakarta (sdn5nagrikaler.sch.id). Seluruh Hak Cipta Dilindungi.</p>
+            <p>Dinas Pendidikan Kabupaten Purwakarta</p>
+        </div>
+    </footer>
+
+    <!-- MODAL SPMB -->
+    <div id="modal-spmb" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 class="font-extrabold text-lg text-navy-950">Info SPMB SDN 5 Nagrikaler</h3>
+                <button onclick="closeModal('modal-spmb')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Penerimaan Murid Baru (SPMB) dilaksanakan secara transparan sesuai petunjuk teknis Dinas Pendidikan Kabupaten Purwakarta melalui jalur Domisili, Afirmasi, dan Mutasi Tugas Orang Tua.
+            </p>
+            <div class="p-4 rounded-2xl bg-navy-950 text-slate-200 text-xs space-y-1.5">
+                <strong class="text-amber-400 block mb-1">Dokumen Persyaratan Dasar:</strong>
+                <p>• Akta Kelahiran (Usia minimal 6 tahun pada 1 Juli)</p>
+                <p>• Kartu Keluarga (KK) & KTP Orang Tua/Wali</p>
+                <p>• Surat Keterangan Lulus TK/PAUD (jika tersedia)</p>
+            </div>
+            <button onclick="closeModal('modal-spmb')" class="w-full py-3 rounded-xl bg-navy-900 text-amber-400 font-extrabold text-xs hover:bg-navy-800 transition">Tutup Informasi</button>
+        </div>
+    </div>
+
+    <!-- MODAL DETAIL BERITA -->
+    <div id="modal-article" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl space-y-4">
+            <div class="flex justify-between items-start gap-4 border-b border-slate-100 pb-3">
+                <div>
+                    <span id="art-date" class="text-xs font-bold text-amber-600"></span>
+                    <h3 id="art-title" class="font-extrabold text-lg text-navy-950 mt-0.5"></h3>
+                </div>
+                <button onclick="closeModal('modal-article')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <p id="art-body" class="text-sm text-slate-600 leading-relaxed"></p>
+            <button onclick="closeModal('modal-article')" class="w-full py-3 rounded-xl bg-navy-900 text-white font-bold text-xs hover:bg-navy-800 transition">Selesai Membaca</button>
+        </div>
+    </div>
+
+    <!-- SCRIPT INTERAKTIVITAS -->
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const toggleMenu = () => document.getElementById('mobile-menu').classList.toggle('hidden');
+        document.getElementById('mobile-btn').addEventListener('click', toggleMenu);
+        document.getElementById('mobile-btn-xs').addEventListener('click', toggleMenu);
+
+        // Switch Tab Profil
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.className = 'tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+            });
+            btn.className = 'tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-navy-900 text-amber-400 transition';
+        }
+
+        // Switch Jadwal Akademik
+        function switchSchedule(panelId, btn) {
+            document.querySelectorAll('.sched-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(panelId).classList.remove('hidden');
+
+            document.querySelectorAll('.sched-btn').forEach(b => {
+                b.className = 'sched-btn px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+            });
+            btn.className = 'sched-btn px-4 py-2 rounded-lg text-xs font-extrabold bg-amber-400 text-navy-950 transition';
+        }
+
+        // Filter Ekstrakurikuler
+        function filterEkskul(cat, btn) {
+            document.querySelectorAll('.ekskul-btn').forEach(b => {
+                b.className = 'ekskul-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition';
+            });
+            btn.className = 'ekskul-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-navy-900 text-amber-400 transition';
+
+            document.querySelectorAll('.ekskul-item').forEach(item => {
+                item.classList.toggle('hidden', cat !== 'all' && item.dataset.cat !== cat);
+            });
+        }
+
+        // Pencarian Direktori Guru
+        function searchGuru() {
+            const q = document.getElementById('search-guru').value.toLowerCase();
+            document.querySelectorAll('.guru-card').forEach(card => {
+                card.classList.toggle('hidden', !card.innerText.toLowerCase().includes(q));
+            });
+        }
+
+        // Modal Handlers
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function openArticle(title, date, body) {
+            document.getElementById('art-title').textContent = title;
+            document.getElementById('art-date').textContent = date;
+            document.getElementById('art-body').textContent = body;
+            openModal('modal-article');
+        }
+
+        // Simulasi Form Layanan
+        function sendWhatsAppMsg(e) {
+            e.preventDefault();
+            document.getElementById('wa-notif').classList.remove('hidden');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
