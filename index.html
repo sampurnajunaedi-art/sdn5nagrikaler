@@ -243,13 +243,13 @@
                     <span id="custom-nav-links" class="contents"></span>
                 </nav>
 
-                <!-- Tombol Pencarian Global, Upload/Drive, SPMB & Mobile Toggle -->
+                <!-- Tombol Pencarian Global, Login Pengguna (Guru/Ortu/Siswa), SPMB & Mobile Toggle -->
                 <div class="flex items-center gap-2">
                     <button onclick="openModal('modal-search')" title="Cari konten website" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition">
                         <i data-lucide="search" class="w-3.5 h-3.5 text-crimson-600"></i> <span class="hidden sm:inline">Cari</span>
                     </button>
-                    <button onclick="openUniversalUpload('berita-harian','berita')" title="Upload Dokumen & Google Drive" class="px-3 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-amber-400 font-bold text-xs flex items-center gap-1.5 transition">
-                        <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> <span class="hidden md:inline">Upload / Drive</span>
+                    <button id="nav-user-login-btn" onclick="openModal('modal-lms-auth')" title="Login Guru, Orang Tua, atau Siswa" class="px-3 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-amber-400 font-bold text-xs flex items-center gap-1.5 transition">
+                        <i data-lucide="user-check" class="w-3.5 h-3.5"></i> <span id="nav-user-login-label" class="hidden sm:inline">Login Pengguna</span>
                     </button>
                     <button onclick="openModal('modal-spmb')" class="px-3.5 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow-sm transition flex items-center gap-1">
                         <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">SPMB</span>
@@ -277,7 +277,10 @@
                 <a id="erapor-mobile-link" href="http://localhost:8535/login" target="_blank" class="px-3 py-2 rounded-lg bg-emerald-50 text-emerald-800">e-Rapor Lokal ↗</a>
             </div>
             <div id="custom-mobile-links" class="pt-1 border-t border-slate-100"></div>
-            <button onclick="closeMobileMenu(); openAdminModal();" class="w-full mt-2 py-2 rounded-lg bg-navy-900 text-amber-400">Login Mode Admin</button>
+            <div class="grid grid-cols-2 gap-2 mt-2">
+                <button onclick="closeMobileMenu(); openModal('modal-lms-auth');" class="py-2 rounded-lg bg-blue-700 text-white font-bold">Login Guru / Ortu / Siswa</button>
+                <button onclick="closeMobileMenu(); openAdminModal();" class="py-2 rounded-lg bg-navy-900 text-amber-400 font-bold">Login Admin</button>
+            </div>
         </div>
     </header>
 
@@ -526,10 +529,13 @@
                     <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-navy-950 mt-0.5">5 Bunga Pendidikan Karakter SDN 5 Nagrikaler</h2>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <button onclick="openDriveConfig()" class="drive-status-badge px-3 py-2 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs flex items-center gap-1.5">
+                    <a href="#" onclick="openActivePtkDrive(event)" class="ptk-drive-link px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-xs flex items-center gap-1.5 transition">
+                        <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> <span>Drive PTK</span>
+                    </a>
+                    <button type="button" onclick="openDriveConfig()" class="drive-status-badge px-3 py-2 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
                         <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i> <span class="drive-status-text">Hubungkan Google Drive</span>
                     </button>
-                    <button onclick="openUniversalUpload('bunga-' + activeBunga, 'foto')" class="px-4 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs shadow flex items-center gap-1.5">
+                    <button type="button" onclick="openUniversalUpload('bunga-' + activeBunga, 'foto')" class="px-4 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs shadow flex items-center gap-1.5 cursor-pointer">
                         <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> + Upload Buku / Foto / Video
                     </button>
                 </div>
@@ -564,9 +570,14 @@
                 <span class="text-crimson-600 font-extrabold text-xs uppercase tracking-widest">Informasi, Kinerja & Akuntabilitas</span>
                 <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-navy-950 mt-0.5">Berita Harian, Kinerja Guru, Kepsek & Dana BOS</h2>
             </div>
-            <button onclick="openUniversalUpload(activeInfoTab, 'berita')" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-400 font-extrabold text-xs shadow flex items-center gap-1.5 self-start md:self-auto">
-                <i data-lucide="plus-circle" class="w-4 h-4"></i> + Update Berita / Upload Dokumen & Drive
-            </button>
+            <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+                <a href="#" onclick="openActivePtkDrive(event)" class="ptk-drive-link px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-xs flex items-center gap-1.5 transition">
+                    <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> <span>Drive PTK</span>
+                </a>
+                <button type="button" onclick="openUniversalUpload(activeInfoTab, 'berita')" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-400 font-extrabold text-xs shadow flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="upload-cloud" class="w-4 h-4"></i> + Upload Dokumen / Berita PTK
+                </button>
+            </div>
         </div>
 
         <!-- 4 Tab Ruang Informasi (Anchors disediakan agar bisa dituju langsung) -->
@@ -586,7 +597,12 @@
                     <h3 class="font-serif text-xl font-extrabold mt-0.5">Pengelolaan Dana BOS Pusat — SDN 5 Nagrikaler</h3>
                     <p class="text-xs text-emerald-200 mt-1">Rekening Resmi: <strong>Bank BJB Cab. Purwakarta — No. 0120236288100 a.n. SDN 5 Nagrikaler</strong> (Tidak Memungut Iuran)</p>
                 </div>
-                <button onclick="openUniversalUpload('dana-bos','buku')" class="px-4 py-2 rounded-xl bg-amber-400 text-navy-950 font-extrabold text-xs shrink-0">+ Upload RKAS / Laporan SPJ (PDF)</button>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <a href="#" onclick="openActivePtkDrive(event)" class="ptk-drive-link px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-emerald-200 border border-emerald-600 font-bold text-xs flex items-center gap-1.5 transition">
+                        <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> <span>Drive PTK</span>
+                    </a>
+                    <button type="button" onclick="openUniversalUpload('dana-bos', 'buku')" class="px-4 py-2 rounded-xl bg-amber-400 text-navy-950 font-extrabold text-xs shrink-0 cursor-pointer">+ Upload Dokumen RKAS / BOS (PTK)</button>
+                </div>
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                 <div class="bg-emerald-900/60 p-3.5 rounded-2xl border border-emerald-700/60"><strong class="text-amber-300 block">Standar Proses & Isi</strong>Pengembangan perpustakaan, 1.053 buku pendamping, media & modul KSP.</div>
@@ -670,11 +686,14 @@
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
                             <div>
-                                <h3 id="lms-class-title" class="font-extrabold text-base text-amber-400">Kelas 6B</h3>
-                                <p id="lms-class-meta" class="text-[11px] text-slate-400">Shift 2 (Siang) • 12.00–17.00 WIB</p>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 id="lms-class-title" class="font-extrabold text-base text-amber-400">Ruang Kelas Online 6B</h3>
+                                    <span id="lms-class-teacher" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-blue-200 text-[11px] font-bold">Wali Kelas: Junaedi Sampurna, S.T., S.S.</span>
+                                </div>
+                                <p id="lms-class-meta" class="text-[11px] text-slate-400 mt-0.5">Shift 2 (Siang) • 12.00–17.00 WIB</p>
                             </div>
                             <button onclick="openLmsMaterialModal()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs flex items-center gap-1.5 transition">
-                                <i data-lucide="file-up" class="w-3.5 h-3.5"></i> Guru: Upload Materi
+                                <i data-lucide="file-plus" class="w-3.5 h-3.5"></i> Guru: Tambah Info/Tugas Teks
                             </button>
                         </div>
                         <div id="lms-materials-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
@@ -709,6 +728,12 @@
                     <p class="text-xs sm:text-sm text-slate-600 mt-1">Klik sampul buku atau foto dokumentasi untuk memperbesar tampilan dan membaca sinopsis lengkap.</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
+                    <a href="#" onclick="openActivePtkDrive(event)" class="ptk-drive-link px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-xs flex items-center gap-1.5 transition">
+                        <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> <span>Drive PTK</span>
+                    </a>
+                    <button type="button" onclick="openUniversalUpload('karya-literasi', 'buku')" class="shine-btn px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs shadow-sm flex items-center gap-1.5 transition cursor-pointer">
+                        <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> + Upload Dokumen / Karya (PTK)
+                    </button>
                     <a href="#kegiatan" onclick="filterKegiatan('literasi')" class="shine-btn px-4 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 transition">
                         <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Jelajahi Area Literasi
                     </a>
@@ -799,6 +824,17 @@
                     </div>
                 </article>
             </div>
+
+            <!-- Dokumen & Karya Tambahan yang Diunggah PTK -->
+            <div id="karya-uploads-wrap" class="mt-8 hidden">
+                <div class="flex items-center justify-between border-t border-slate-200 pt-5 mb-4">
+                    <h3 class="font-serif text-lg font-extrabold text-navy-950 flex items-center gap-2">
+                        <i data-lucide="folder-plus" class="w-4 h-4 text-crimson-600"></i> Dokumen & Karya Literasi Unggahan PTK
+                    </h3>
+                    <button type="button" onclick="openUniversalUpload('karya-literasi', 'buku')" class="text-xs font-extrabold text-crimson-600 hover:underline cursor-pointer">+ Tambah Dokumen Karya</button>
+                </div>
+                <div id="karya-uploads-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+            </div>
         </div>
     </section>
 
@@ -808,11 +844,16 @@
             <div>
                 <span class="text-crimson-600 font-extrabold text-xs uppercase tracking-widest">Ekstrakurikuler & Dokumentasi</span>
                 <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-navy-950 mt-0.5">Area Literasi, Pramuka & English Club</h2>
-                <p class="text-xs text-slate-600 mt-1">Mendukung <strong>Upload Foto Masal / Banyak Dokumen Sekaligus</strong> & sinkronisasi Google Drive.</p>
+                <p class="text-xs text-slate-600 mt-1">Dokumentasi program kegiatan Literasi, Pramuka, dan English Club SDN 5 Nagrikaler.</p>
             </div>
-            <button onclick="openUniversalUpload('ekskul-literasi', 'foto')" class="px-4 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs shadow flex items-center gap-2 self-start lg:self-auto">
-                <i data-lucide="images" class="w-4 h-4"></i> + Upload Masal Foto / Dokumen / Video
-            </button>
+            <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+                <a href="#" onclick="openActivePtkDrive(event)" class="ptk-drive-link px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-xs flex items-center gap-1.5 transition">
+                    <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> <span>Drive PTK</span>
+                </a>
+                <button type="button" onclick="openUniversalUpload('ekskul-' + (kegiatanFilter === 'all' ? 'literasi' : kegiatanFilter), 'foto')" class="px-4 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs shadow flex items-center gap-2 cursor-pointer">
+                    <i data-lucide="upload-cloud" class="w-4 h-4"></i> + Upload Dokumen / Foto Kegiatan (PTK)
+                </button>
+            </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-slate-200">
@@ -836,22 +877,27 @@
                 <div>
                     <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">E-Library SDN 5 Nagrikaler</span>
                     <h2 class="font-serif text-2xl sm:text-3xl font-extrabold mt-0.5">Perpustakaan Digital Sekolah</h2>
-                    <p class="text-xs text-slate-300 mt-1"><em>"Dilihat Gratis, Dibaca Tambah Ilmu"</em> — Kelola softcopy buku PDF/e-Book, foto masal, & video literasi.</p>
+                    <p class="text-xs text-slate-300 mt-1"><em>"Dilihat Gratis, Dibaca Tambah Ilmu"</em> — Katalog referensi bacaan & literasi SDN 5 Nagrikaler.</p>
                 </div>
-                <button onclick="openUniversalUpload('perpustakaan', 'buku')" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs shadow flex items-center gap-1.5 self-start lg:self-auto">
-                    <i data-lucide="file-plus-2" class="w-4 h-4"></i> + Upload Buku / Foto / Video
-                </button>
+                <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+                    <a href="#" onclick="openActivePtkDrive(event)" class="ptk-drive-link px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-sky-300 border border-slate-700 font-bold text-xs flex items-center gap-1.5 transition">
+                        <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> <span>Drive PTK</span>
+                    </a>
+                    <button type="button" onclick="openUniversalUpload('perpustakaan', 'buku')" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs shadow flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i> + Upload Buku / Dokumen (PTK)
+                    </button>
+                </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-3 border-b border-slate-800">
                 <div class="flex flex-wrap gap-2">
                     <button onclick="filterPerpus('all', this)" class="perpus-filter px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-400 text-navy-950">Semua</button>
-                    <button onclick="filterPerpus('buku', this)" class="perpus-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-navy-800 text-slate-300 border border-slate-700">Buku Digital</button>
-                    <button onclick="filterPerpus('foto', this)" class="perpus-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-navy-800 text-slate-300 border border-slate-700">Foto</button>
-                    <button onclick="filterPerpus('video', this)" class="perpus-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-navy-800 text-slate-300 border border-slate-700">Video</button>
+                    <button onclick="filterPerpus('buku', this)" class="perpus-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-navy-800 text-slate-300 border border-slate-700">Katalog Buku</button>
+                    <button onclick="filterPerpus('berita', this)" class="perpus-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-navy-800 text-slate-300 border border-slate-700">Resensi & Info</button>
                 </div>
-                <input type="text" id="search-perpus" oninput="renderPerpus()" placeholder="Cari buku / media..." class="px-3 py-1.5 rounded-xl bg-navy-950 border border-slate-700 text-xs text-white w-full sm:w-56">
+                <input type="text" id="search-perpus" oninput="renderPerpus()" placeholder="Cari judul / katalog..." class="px-3 py-1.5 rounded-xl bg-navy-950 border border-slate-700 text-xs text-white w-full sm:w-56">
             </div>
             <div id="perpus-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            <div id="perpus-seemore" class="mt-5 text-center hidden"></div>
         </div>
     </section>
 
@@ -861,9 +907,14 @@
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
                 <div>
                     <span class="text-crimson-600 font-extrabold text-xs uppercase tracking-widest">Pendidik & Tenaga Kependidikan</span>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-navy-950 mt-0.5">Direktori 22 Guru & Staf SDN 5 Nagrikaler</h2>
+                    <h2 id="dir-heading-title" class="font-serif text-2xl sm:text-3xl font-extrabold text-navy-950 mt-0.5">Direktori 22 Guru & Staf SDN 5 Nagrikaler</h2>
                 </div>
-                <input type="text" id="search-guru" oninput="renderGuru()" placeholder="Cari nama, kelas, mapel..." class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs w-full lg:w-72">
+                <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                    <button onclick="openGuruEditor(-1)" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-400 font-extrabold text-xs flex items-center gap-1.5 transition shrink-0">
+                        <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> + Tambah / Edit PTK (Admin)
+                    </button>
+                    <input type="text" id="search-guru" oninput="renderGuru()" placeholder="Cari nama, kelas, mapel..." class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs flex-1 lg:w-64">
+                </div>
             </div>
             <div class="flex flex-wrap gap-2 mb-5">
                 <button onclick="setGuruFilter('all', this)" class="guru-filter px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-navy-900 text-amber-400">Semua (22)</button>
@@ -927,6 +978,7 @@
     <div id="admin-toolbar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-navy-950/95 text-white border-2 border-amber-400 rounded-2xl shadow-2xl px-4 py-2.5 flex flex-wrap items-center gap-2 text-xs backdrop-blur">
         <span class="px-2 py-0.5 rounded bg-amber-400 text-navy-950 font-extrabold">MODE ADMIN</span>
         <button onclick="saveInlineEdits()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold">Simpan Edit Teks</button>
+        <button onclick="openGuruEditor(-1)" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-950 font-extrabold">+ Tambah / Edit PTK</button>
         <button onclick="openModal('modal-add-menu')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 font-bold">+ Tambah Menu</button>
         <button onclick="configureEraporUrl()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 font-bold">Atur Link e-Rapor</button>
         <button onclick="resetInlineEdits()" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 font-bold">Reset Teks</button>
@@ -945,24 +997,25 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL UPLOAD UNIVERSAL (SEMUA RUANG + FOTO MASAL + GOOGLE DRIVE) ==================== -->
+    <!-- ==================== MODAL UPLOAD DOKUMEN & MEDIA PTK (SEMUA WADAH / RUANG WEBSITE) ==================== -->
     <div id="modal-universal-upload" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-3.5 my-auto">
             <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-                <h3 class="font-extrabold text-base text-navy-950 flex items-center gap-2"><i data-lucide="upload-cloud" class="w-5 h-5 text-crimson-600"></i> Upload Dokumen, Berita & Google Drive</h3>
+                <h3 class="font-extrabold text-base text-navy-950 flex items-center gap-2"><i data-lucide="upload-cloud" class="w-5 h-5 text-crimson-600"></i> Upload Dokumen & Media PTK (Semua Ruang)</h3>
                 <button onclick="closeModal('modal-universal-upload')" class="p-1 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
+            <div id="uu-uploader-badge" class="text-[11px] bg-emerald-50 border border-emerald-200 text-emerald-900 px-3 py-2 rounded-xl flex items-center justify-between gap-2">
+                <span>Pengunggah PTK: <strong id="uu-uploader-name">-</strong></span>
+                <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px]">Akun PTK Terverifikasi</span>
+            </div>
+            <p class="text-[11px] bg-amber-50 border border-amber-200 text-amber-900 px-3 py-2 rounded-xl">
+                PTK yang sudah login dengan akun & password pribadinya dapat mengunggah gambar, dokumen (PDF/DOCX/PPTX/XLSX), dan video ke <strong>semua wadah/ruang</strong> di website SDN 5 Nagrikaler.
+            </p>
             <form id="form-universal-upload" onsubmit="handleUniversalUpload(event)" class="space-y-3 text-xs">
                 <div class="grid sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="font-bold text-slate-700 block mb-1">Ruang Tujuan</label>
+                        <label class="font-bold text-slate-700 block mb-1">Wadah / Ruang Tujuan</label>
                         <select id="uu-room" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-                            <optgroup label="Pusat Berita & Transparansi">
-                                <option value="berita-harian">Berita Harian</option>
-                                <option value="kinerja-guru">Berita Kinerja Guru</option>
-                                <option value="kegiatan-kepsek">Kegiatan Kepala Sekolah</option>
-                                <option value="dana-bos">Pengelolaan Dana BOS</option>
-                            </optgroup>
                             <optgroup label="5 Bunga Pendidikan Karakter">
                                 <option value="bunga-7poe">1. 7 Poe Atikan Purwakarta</option>
                                 <option value="bunga-akpk">2. AKPK</option>
@@ -970,80 +1023,227 @@
                                 <option value="bunga-sra">4. Sekolah Ramah Anak (SRA)</option>
                                 <option value="bunga-tdba">5. Tatanen di Bale Atikan (TdBA)</option>
                             </optgroup>
+                            <optgroup label="Pusat Berita & Transparansi">
+                                <option value="berita-harian">Berita Harian</option>
+                                <option value="kinerja-guru">Berita Kinerja Guru</option>
+                                <option value="kegiatan-kepsek">Kegiatan Kepala Sekolah</option>
+                                <option value="dana-bos">Pengelolaan Dana BOS</option>
+                            </optgroup>
                             <optgroup label="Ekstrakurikuler & Perpustakaan">
                                 <option value="ekskul-literasi">Area Literasi</option>
                                 <option value="ekskul-pramuka">Gerakan Pramuka</option>
                                 <option value="ekskul-english">English Club</option>
                                 <option value="perpustakaan">Perpustakaan Digital</option>
+                                <option value="karya-literasi">Galeri Karya Buku & Literasi</option>
                             </optgroup>
                         </select>
                     </div>
                     <div>
-                        <label class="font-bold text-slate-700 block mb-1">Jenis Konten</label>
+                        <label class="font-bold text-slate-700 block mb-1">Jenis File / Media</label>
                         <select id="uu-type" onchange="updateUniversalFileAccept()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
-                            <option value="foto">Foto / Upload Foto Masal</option>
-                            <option value="buku">Buku Digital / Dokumen (PDF/DOCX)</option>
-                            <option value="video">Video / Link YouTube</option>
-                            <option value="berita">Update Berita / Artikel</option>
+                            <option value="foto">Gambar / Foto Masal</option>
+                            <option value="buku">Dokumen / Buku (PDF, DOCX, PPTX, XLSX)</option>
+                            <option value="video">Video / Tautan YouTube</option>
+                            <option value="berita">Dokumen & Catatan</option>
                         </select>
                     </div>
                 </div>
-                <input type="text" id="uu-title" required placeholder="Judul Berita / Dokumen / Album Foto" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                <textarea id="uu-desc" rows="2" required placeholder="Deskripsi, isi berita, atau keterangan singkat..." class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
+                <input type="text" id="uu-title" required placeholder="Judul Dokumen / Berita / Album Foto" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                <textarea id="uu-desc" rows="2" required placeholder="Deskripsi atau keterangan..." class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
                 <div>
-                    <label class="font-bold text-slate-700 block mb-1">Pilih File (Bisa Pilih Banyak File / Foto Sekaligus!)</label>
-                    <input type="file" id="uu-files" multiple accept="image/*" class="w-full text-xs border border-dashed border-slate-300 rounded-xl p-2">
+                    <label class="font-bold text-slate-700 block mb-1">Pilih File (Gambar, PDF, DOCX, PPTX, XLSX, Video — Bisa Banyak File)</label>
+                    <input type="file" id="uu-files" multiple accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.epub,video/*" class="w-full text-xs border border-dashed border-slate-300 rounded-xl p-2">
                 </div>
                 <input type="url" id="uu-url" placeholder="Atau tempel tautan Google Drive / YouTube (Opsional)" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                <div class="flex items-center justify-between text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                    <span class="drive-status-text font-semibold text-slate-600">Mode Lokal / Google Drive</span>
-                    <button type="button" onclick="openDriveConfig()" class="text-blue-700 font-bold hover:underline">Atur Google Drive</button>
+                <div class="space-y-2 text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="drive-status-text font-semibold text-slate-600">Mode Lokal / Google Drive</span>
+                        <button type="button" onclick="openDriveConfig()" class="text-blue-700 font-bold hover:underline cursor-pointer">Atur Google Drive</button>
+                    </div>
+                    <div id="uu-ptk-drive-bar" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+                        <span class="text-slate-700">Google Drive PTK: <strong id="uu-ptk-drive-label" class="text-blue-800">Folder Pribadi PTK</strong></span>
+                        <div class="flex items-center gap-2">
+                            <a id="uu-ptk-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold transition">Buka Drive PTK ↗</a>
+                            <button type="button" onclick="editCurrentPtkDriveUrl()" class="text-amber-700 font-bold hover:underline cursor-pointer">Atur Link Drive PTK</button>
+                        </div>
+                    </div>
                 </div>
-                <button type="submit" id="uu-submit-btn" class="w-full py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-extrabold">Simpan & Publikasikan</button>
+                <button type="submit" id="uu-submit-btn" class="w-full py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-extrabold">Unggah & Simpan ke Ruang Tujuan</button>
             </form>
         </div>
     </div>
 
-    <!-- ==================== MODAL LOGIN / DAFTAR AKUN KELAS ONLINE ==================== -->
-    <div id="modal-lms-auth" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-xs">
+    <!-- ==================== MODAL TAMBAH KONTEN TEKS SAJA (BERITA, BOS, EKSKUL, PERPUS — KHUSUS ADMIN) ==================== -->
+    <div id="modal-text-only" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-3.5 text-xs">
             <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-                <h3 class="font-extrabold text-base text-navy-950">Akun Kelas Online SDN 5 Nagrikaler</h3>
+                <h3 class="font-extrabold text-base text-navy-950 flex items-center gap-2"><i data-lucide="file-text" class="w-5 h-5 text-crimson-600"></i> Publikasi Konten Teks (Khusus Admin)</h3>
+                <button onclick="closeModal('modal-text-only')" class="p-1 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <p class="text-[11px] text-slate-500">Bagian ini hanya menerima publikasi teks (tanpa unggahan gambar/dokumen).</p>
+            <form onsubmit="handleTextOnlySubmit(event)" class="space-y-3">
+                <div>
+                    <label class="font-bold text-slate-700 block mb-1">Ruang Tujuan</label>
+                    <select id="to-room" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                        <option value="berita-harian">Berita Harian</option>
+                        <option value="kinerja-guru">Berita Kinerja Guru</option>
+                        <option value="kegiatan-kepsek">Kegiatan Kepala Sekolah</option>
+                        <option value="dana-bos">Pengelolaan Dana BOS</option>
+                        <option value="ekskul-literasi">Ekstrakurikuler: Area Literasi</option>
+                        <option value="ekskul-pramuka">Ekstrakurikuler: Gerakan Pramuka</option>
+                        <option value="ekskul-english">Ekstrakurikuler: English Club</option>
+                        <option value="perpustakaan">Perpustakaan Digital (Info Teks)</option>
+                    </select>
+                </div>
+                <input type="text" id="to-title" required placeholder="Judul Berita / Pengumuman / Catatan" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                <textarea id="to-desc" rows="4" required placeholder="Tuliskan isi berita, pengumuman, atau catatan lengkap..." class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-400 font-extrabold">Publikasikan Teks</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DAFTAR & LOGIN AKUN PENGGUNA (PTK, ORANG TUA, SISWA) ==================== -->
+    <div id="modal-lms-auth" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-3.5 text-xs my-auto">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 id="lms-auth-heading" class="font-extrabold text-base text-navy-950">Akun Pengguna SDN 5 Nagrikaler</h3>
                 <button onclick="closeModal('modal-lms-auth')" class="p-1 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <form onsubmit="handleLmsAuth(event)" class="space-y-3">
-                <select id="lms-role" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
-                    <option value="Guru">Masuk / Daftar sebagai Guru</option>
-                    <option value="Orang Tua">Masuk / Daftar sebagai Orang Tua</option>
-                    <option value="Siswa">Masuk / Daftar sebagai Siswa</option>
-                </select>
-                <input type="text" id="lms-name" required placeholder="Nama Lengkap (Contoh: Junaedi Sampurna / Budi 6B)" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                <input type="text" id="lms-username" required placeholder="Username / NISN / NIP" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                <input type="password" id="lms-pass" required placeholder="Kata Sandi" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-amber-400 font-extrabold">Masuk / Buat Akun</button>
-            </form>
-            <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-1.5">
-                <span class="text-[11px] text-slate-500 w-full">Coba Cepat Akun Demo:</span>
-                <button onclick="quickLmsLogin('Guru','Junaedi Sampurna, S.T., S.S.')" class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 font-bold">Demo Guru</button>
-                <button onclick="quickLmsLogin('Orang Tua','Orang Tua Murid 6B')" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold">Demo Orang Tua</button>
-                <button onclick="quickLmsLogin('Siswa','Siswa Kelas 6B')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold">Demo Siswa</button>
+
+            <!-- Pilihan Mode: Daftar Akun Baru vs Login Akun Terdaftar -->
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                <button type="button" id="tab-auth-register" onclick="switchAuthMode('register')" class="py-2 rounded-lg font-extrabold bg-navy-900 text-amber-400 transition">1. Daftar Akun Baru</button>
+                <button type="button" id="tab-auth-login" onclick="switchAuthMode('login')" class="py-2 rounded-lg font-bold text-slate-600 hover:bg-white transition">2. Login Akun</button>
             </div>
+
+            <p id="lms-auth-notice" class="text-[11px] bg-blue-50 border border-blue-200 text-blue-900 px-3 py-2 rounded-xl">
+                Setiap <strong>PTK</strong> mendaftar akun dan password pribadinya terlebih dahulu sebelum login. Setelah login, PTK dapat mengunggah dokumen ke seluruh ruang di website.
+            </p>
+
+            <form onsubmit="handleLmsAuth(event)" class="space-y-3">
+                <div>
+                    <label class="font-bold text-slate-700 block mb-1">Peran Pengguna</label>
+                    <select id="lms-role" onchange="toggleRoleExtraFields()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
+                        <option value="PTK">PTK (Kepala Sekolah / Guru / Tendik)</option>
+                        <option value="Orang Tua">Orang Tua / Wali Murid</option>
+                        <option value="Siswa">Siswa / Peserta Didik</option>
+                    </select>
+                </div>
+
+                <div id="ptk-select-wrap">
+                    <label class="font-bold text-slate-700 block mb-1">Pilih Nama PTK SDN 5 Nagrikaler</label>
+                    <select id="lms-ptk-select" onchange="onSelectPtkAccount()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold">
+                        <option value="">-- Pilih Nama PTK dari Direktori --</option>
+                    </select>
+                </div>
+
+                <input type="text" id="lms-name" required placeholder="Nama Lengkap" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="lms-username" required placeholder="Username / NIP / NUPTK" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                    <select id="lms-user-class" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold">
+                        <option value="1A">Kelas 1A</option><option value="1B">Kelas 1B</option>
+                        <option value="2A">Kelas 2A</option><option value="2B">Kelas 2B</option>
+                        <option value="3A">Kelas 3A</option><option value="3B">Kelas 3B</option>
+                        <option value="4A">Kelas 4A</option><option value="4B">Kelas 4B</option>
+                        <option value="5A">Kelas 5A</option><option value="5B">Kelas 5B</option>
+                        <option value="6A">Kelas 6A</option><option value="6B" selected>Kelas 6B</option>
+                        <option value="ALL">Semua Kelas / Tendik</option>
+                    </select>
+                </div>
+
+                <input type="password" id="lms-pass" required placeholder="Password Pribadi Akun (Minimal 4 karakter)" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                <input type="password" id="lms-pass-confirm" placeholder="Konfirmasi Password Pribadi" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+
+                <button type="submit" id="lms-submit-btn" class="w-full py-2.5 rounded-xl bg-navy-900 text-amber-400 font-extrabold">Daftar Akun & Masuk</button>
+            </form>
         </div>
     </div>
 
-    <!-- ==================== MODAL UPLOAD MATERI KELAS ONLINE (KHUSUS GURU) ==================== -->
+    <!-- ==================== MODAL TAMBAH MATERI TEKS KELAS ONLINE (KHUSUS GURU) ==================== -->
     <div id="modal-lms-material" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-3 text-xs">
             <div class="flex justify-between items-center border-b pb-2">
-                <h3 class="font-extrabold text-base text-navy-950">Upload Media Pembelajaran Kelas <span id="lms-mat-class"></span></h3>
+                <h3 class="font-extrabold text-base text-navy-950">Tambah Info / Tugas Teks Kelas <span id="lms-mat-class"></span></h3>
                 <button onclick="closeModal('modal-lms-material')" class="p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
+            <p class="text-[11px] text-slate-500">Unggahan file gambar/dokumen hanya tersedia pada bagian 5 Bunga Karakter. Di ruang kelas, Guru dapat membagikan instruksi tugas, ringkasan materi, atau tautan pembelajaran.</p>
             <form onsubmit="handleLmsMaterialUpload(event)" class="space-y-3">
                 <input type="text" id="lm-mapel" required placeholder="Mata Pelajaran (Mis. Matematika / Bahasa Inggris)" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                <input type="text" id="lm-judul" required placeholder="Judul Materi / LKPD / Video Pembelajaran" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                <input type="file" id="lm-files" multiple class="w-full border border-dashed border-slate-300 rounded-xl p-2">
-                <input type="url" id="lm-url" placeholder="Atau Tautan Google Drive / YouTube / Quizizz" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                <input type="text" id="lm-judul" required placeholder="Judul Materi / Ringkasan Tugas" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                <textarea id="lm-desc" rows="3" required placeholder="Instruksi pembelajaran atau catatan untuk siswa & orang tua..." class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
+                <input type="url" id="lm-url" placeholder="Tautan Referensi / Video Pembelajaran (Opsional)" class="w-full px-3 py-2 rounded-xl border border-slate-300">
                 <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 text-navy-950 font-extrabold">Bagikan ke Siswa & Orang Tua</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL TAMBAH / EDIT GURU & FOTO PROFIL (KHUSUS ADMIN) ==================== -->
+    <div id="modal-guru-editor" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-3 text-xs my-auto">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 id="ge-modal-title" class="font-extrabold text-base text-navy-950">Tambah / Edit Data & Foto Profil PTK</h3>
+                <button onclick="closeModal('modal-guru-editor')"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="saveGuruEditor(event)" class="space-y-2.5">
+                <input type="hidden" id="ge-index" value="-1">
+                <div class="grid sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Nama Lengkap & Gelar</label>
+                        <input type="text" id="ge-nama" required placeholder="Nama & Gelar" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">NIP / NUPTK</label>
+                        <input type="text" id="ge-nip" required placeholder="NIP / NUPTK" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-3 gap-2.5">
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Status Kepegawaian</label>
+                        <select id="ge-status" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                            <option value="PNS">PNS</option>
+                            <option value="PPPK">PPPK</option>
+                            <option value="Honorer / Non-ASN">Honorer / Non-ASN</option>
+                            <option value="Tenaga Kependidikan">Tenaga Kependidikan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Kategori</label>
+                        <select id="ge-kategori" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                            <option value="pimpinan">Pimpinan / Kepsek</option>
+                            <option value="guru-kelas">Guru Kelas</option>
+                            <option value="guru-mapel">Guru Mapel</option>
+                            <option value="tendik">Tendik</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Jabatan</label>
+                        <input type="text" id="ge-jabatan" required placeholder="Guru Kelas / Mapel" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Kelas / Bidang Tugas</label>
+                        <input type="text" id="ge-bidang" required placeholder="Mis. Kelas 6B / Mapel PAI" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Pendidikan Terakhir</label>
+                        <input type="text" id="ge-edu" required placeholder="Mis. S1 PGSD" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                    </div>
+                </div>
+                <div>
+                    <label class="font-bold text-slate-700 block mb-1">Motto Mengajar</label>
+                    <input type="text" id="ge-motto" required placeholder="Motto pendidik..." class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <label class="font-bold text-navy-950 block">Ganti Foto Profil PTK (Pilih File Foto atau ID Google Drive)</label>
+                    <input type="file" id="ge-photo-file" accept="image/*" class="w-full text-xs">
+                    <input type="text" id="ge-drive-id" placeholder="Atau ID File Google Drive (Opsional)" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white">
+                </div>
+                <div class="flex gap-2 pt-1">
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-400 font-extrabold">Simpan Data PTK</button>
+                    <button type="button" id="ge-delete-btn" onclick="deleteGuruEntry()" class="hidden px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold">Hapus</button>
+                </div>
             </form>
         </div>
     </div>
@@ -1055,9 +1255,10 @@
                 <h3 class="font-extrabold text-base text-navy-950">Login Mode Admin</h3>
                 <button onclick="closeModal('modal-admin-login')"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <p class="text-slate-600">Masukkan PIN Admin untuk mengedit tulisan langsung di website dan menambahkan menu navigasi baru (Default: <strong>552026</strong>).</p>
-            <input type="password" id="admin-pin-input" placeholder="Masukkan PIN Admin" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-            <button onclick="verifyAdminPin()" class="w-full py-2.5 rounded-xl bg-navy-900 text-amber-400 font-extrabold">Aktifkan Mode Admin</button>
+            <p class="text-slate-600">Khusus Admin Resmi SDN 5 Nagrikaler yang ditunjuk. Masukkan ID Admin & PIN Otorisasi untuk mengedit konten website, menambah/mengedit data PTK, dan mengelola menu.</p>
+            <input type="text" id="admin-user-input" placeholder="ID Admin Resmi (Contoh: admin.sdn5)" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            <input type="password" id="admin-pin-input" placeholder="Masukkan PIN Keamanan Admin" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            <button onclick="verifyAdminPin()" class="w-full py-2.5 rounded-xl bg-navy-900 text-amber-400 font-extrabold">Verifikasi & Aktifkan Mode Admin</button>
         </div>
     </div>
 
@@ -1134,6 +1335,11 @@
                 <div>Pendidikan: <strong id="mg-edu"></strong></div>
             </div>
             <blockquote id="mg-motto" class="italic border-l-4 border-amber-400 pl-3 bg-amber-50 p-2.5 rounded-r-xl"></blockquote>
+            <div class="pt-2 flex justify-end">
+                <button id="mg-edit-btn" onclick="editCurrentGuru()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-400 font-extrabold text-xs flex items-center gap-1.5">
+                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit Data & Foto Profil (Admin)
+                </button>
+            </div>
         </div>
     </div>
 
@@ -1415,7 +1621,7 @@
             lucide.createIcons();
         }
 
-        // ==================== 8. UNIVERSAL CARD & MULTI-FILE UPLOAD HANDLER ====================
+        // ==================== 8. UNIVERSAL CARD & MULTI-ROOM PTK UPLOAD HANDLER ====================
         const MEDIA_LOOKUP = {};
         function renderUploadCard(item) {
             const blobUrl = item.blob ? URL.createObjectURL(item.blob) : '';
@@ -1433,36 +1639,145 @@
             }
             const dlBtn = blobUrl ? `<a href="${blobUrl}" download="${escapeHtml(item.fileName || 'dokumen')}" class="text-blue-600 font-bold hover:underline">Unduh</a>`
                 : (item.extUrl ? `<a href="${escapeHtml(item.extUrl)}" target="_blank" class="text-blue-600 font-bold hover:underline">Buka Tautan ↗</a>` : '');
-            return `<article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+            const canDel = !item.builtin && (isAdminActive() || (isPtkLoggedIn() && item.uploader === getActivePtkName()));
+            const uploaderInfo = item.uploader ? `<p class="text-[10px] text-emerald-700 font-semibold mt-1.5 flex items-center gap-1"><i data-lucide="user-check" class="w-3 h-3"></i> Diunggah oleh: ${escapeHtml(item.uploader)}</p>` : '';
+            return `<article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between card-hover">
                 <div>
                     ${mediaHtml ? `<div class="overflow-hidden bg-slate-900">${mediaHtml}</div>` : ''}
                     <div class="p-4">
                         <span class="text-[10px] font-bold text-slate-400 uppercase">${escapeHtml(item.date || '')} • ${escapeHtml(item.type)}</span>
                         <h4 class="font-extrabold text-sm text-navy-950 mt-0.5">${escapeHtml(item.title)}</h4>
                         <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(item.desc)}</p>
+                        ${uploaderInfo}
                     </div>
                 </div>
                 <div class="px-4 pb-3 flex items-center justify-between text-[11px]">
                     ${dlBtn || '<span class="text-slate-400">SDN 5 Nagrikaler</span>'}
-                    ${!item.builtin ? `<button onclick="deleteUpload('${item.id}')" class="text-red-600 font-bold hover:underline">Hapus</button>` : ''}
+                    ${canDel ? `<button onclick="deleteUpload('${item.id}')" class="text-red-600 font-bold hover:underline">Hapus</button>` : ''}
                 </div>
             </article>`;
         }
 
+        function getPtkDriveMap() {
+            return JSON.parse(localStorage.getItem('sdn5_ptk_drive_links') || '{}');
+        }
+        function savePtkDriveMap(map) {
+            localStorage.setItem('sdn5_ptk_drive_links', JSON.stringify(map));
+        }
+        function getPtkDriveUrlByName(ptkName) {
+            const map = getPtkDriveMap();
+            if (ptkName && map[ptkName]) return map[ptkName];
+            const found = (typeof TEACHERS !== 'undefined' && Array.isArray(TEACHERS))
+                ? TEACHERS.find(t => t.nama.toLowerCase() === (ptkName || '').toLowerCase())
+                : null;
+            if (found && found.driveUrl) return found.driveUrl;
+            if (found && found.driveId) return `https://drive.google.com/drive/folders/${found.driveId}`;
+            const savedDrive = JSON.parse(localStorage.getItem('sdn5_drive_cfg') || 'null');
+            if (savedDrive && savedDrive.folderId) return `https://drive.google.com/drive/folders/${savedDrive.folderId}`;
+            return 'https://drive.google.com/drive/my-drive';
+        }
+        function isPtkLoggedIn() {
+            return !!(lmsUser && lmsUser.role === 'PTK' && lmsUser.name);
+        }
+        function getActivePtkName() {
+            return isPtkLoggedIn() ? lmsUser.name : '';
+        }
+        function openAuthForPtk(mode) {
+            const roleSel = document.getElementById('lms-role');
+            if (roleSel) {
+                roleSel.value = 'PTK';
+                if (typeof togglePtkNameSelect === 'function') togglePtkNameSelect();
+            }
+            if (typeof switchAuthMode === 'function') {
+                switchAuthMode(mode || 'login');
+            }
+            openModal('modal-lms-auth');
+        }
+        function openActivePtkDrive(e) {
+            if (e) e.preventDefault();
+            const targetName = getActivePtkName() || ((typeof TEACHERS !== 'undefined' && TEACHERS[0]) ? TEACHERS[0].nama : 'PTK SDN 5 Nagrikaler');
+            const url = getPtkDriveUrlByName(targetName);
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+        function editCurrentPtkDriveUrl() {
+            const targetName = getActivePtkName() || ((typeof TEACHERS !== 'undefined' && TEACHERS[0]) ? TEACHERS[0].nama : 'PTK');
+            const currentUrl = getPtkDriveUrlByName(targetName);
+            const nextUrl = prompt(`Masukkan tautan folder Google Drive khusus untuk ${targetName}:`, currentUrl);
+            if (!nextUrl) return;
+            const trimmed = nextUrl.trim();
+            if (!/^https?:\/\//i.test(trimmed)) {
+                return alert('Tautan Google Drive harus diawali http:// atau https://');
+            }
+            const map = getPtkDriveMap();
+            map[targetName] = trimmed;
+            savePtkDriveMap(map);
+            syncPtkDriveLinksUI();
+            alert(`Tautan Google Drive untuk ${targetName} berhasil diperbarui.`);
+        }
+        function syncPtkDriveLinksUI() {
+            const activeName = getActivePtkName();
+            const displayLabel = activeName ? `Drive ${activeName.split(',')[0]}` : 'Drive PTK';
+            const url = getPtkDriveUrlByName(activeName);
+            document.querySelectorAll('.ptk-drive-link').forEach(el => {
+                el.href = url;
+                const span = el.querySelector('span');
+                if (span) span.textContent = displayLabel;
+            });
+            const modalLink = document.getElementById('uu-ptk-drive-link');
+            const modalLabel = document.getElementById('uu-ptk-drive-label');
+            if (modalLink) modalLink.href = url;
+            if (modalLabel) modalLabel.textContent = activeName ? `${activeName} ↗` : 'Folder Pribadi PTK';
+        }
+
+        function renderKaryaUploads() {
+            const wrap = document.getElementById('karya-uploads-wrap');
+            const grid = document.getElementById('karya-uploads-grid');
+            if (!wrap || !grid) return;
+            const items = allUploads.filter(x => x.room === 'karya-literasi').reverse();
+            if (!items.length) {
+                wrap.classList.add('hidden');
+                grid.innerHTML = '';
+                return;
+            }
+            wrap.classList.remove('hidden');
+            grid.innerHTML = items.map(renderUploadCard).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
         function openUniversalUpload(room, type) {
-            document.getElementById('uu-room').value = room;
-            document.getElementById('uu-type').value = type;
+            if (!isPtkLoggedIn() && !isAdminActive()) {
+                alert('Silakan daftar dan login menggunakan akun serta password PTK pribadi Anda terlebih dahulu sebelum mengunggah dokumen.');
+                openAuthForPtk('login');
+                return;
+            }
+            const sel = document.getElementById('uu-room');
+            if (room && Array.from(sel.options).some(o => o.value === room)) {
+                sel.value = room;
+            } else {
+                sel.value = 'bunga-' + activeBunga;
+            }
+            document.getElementById('uu-type').value = type || 'foto';
+            const upNameEl = document.getElementById('uu-uploader-name');
+            const activeUploader = getActivePtkName() || (isAdminActive() ? 'Admin Resmi SDN 5 Nagrikaler' : '');
+            if (upNameEl) upNameEl.textContent = activeUploader;
+            syncPtkDriveLinksUI();
             updateUniversalFileAccept();
-            updateDriveUI();
+            if (typeof updateDriveUI === 'function') updateDriveUI();
             openModal('modal-universal-upload');
+            if (window.lucide) lucide.createIcons();
         }
         function updateUniversalFileAccept() {
             const t = document.getElementById('uu-type').value;
             const fi = document.getElementById('uu-files');
-            fi.accept = t === 'foto' ? 'image/*' : t === 'video' ? 'video/*' : t === 'buku' ? '.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.epub' : '*/*';
+            fi.accept = t === 'foto' ? 'image/*' : t === 'video' ? 'video/*' : t === 'buku' ? '.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.epub' : 'image/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,video/*';
         }
         async function handleUniversalUpload(e) {
             e.preventDefault();
+            if (!isPtkLoggedIn()) {
+                closeModal('modal-universal-upload');
+                alert('Akses ditolak! Silakan login akun & password PTK Anda terlebih dahulu.');
+                return openAuthForPtk('login');
+            }
             const room = document.getElementById('uu-room').value;
             const type = document.getElementById('uu-type').value;
             const title = document.getElementById('uu-title').value.trim();
@@ -1470,35 +1785,47 @@
             const extUrl = document.getElementById('uu-url').value.trim();
             const files = Array.from(document.getElementById('uu-files').files || []);
             const date = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+            const uploader = getActivePtkName() || (isAdminActive() ? 'Admin Resmi SDN 5 Nagrikaler' : '');
 
+            if (!files.length && !extUrl) {
+                return alert('Pilih minimal 1 file gambar/dokumen/video atau masukkan tautan Google Drive/YouTube.');
+            }
             if (files.length > 0) {
                 for (let i = 0; i < files.length; i++) {
                     const f = files[i];
                     await dbPut('uploads', {
                         id: 'up-' + Date.now() + '-' + i,
-                        room, type,
+                        room, type, uploader,
                         title: files.length > 1 ? `${title} (${i + 1})` : title,
                         desc, date, blob: f, fileName: f.name, extUrl
                     });
                 }
             } else {
-                await dbPut('uploads', { id: 'up-' + Date.now(), room, type, title, desc, date, extUrl });
+                await dbPut('uploads', { id: 'up-' + Date.now(), room, type, uploader, title, desc, date, extUrl });
             }
             allUploads = await dbAll('uploads');
             e.target.reset();
             closeModal('modal-universal-upload');
             renderBunga();
-            renderMiniCalendar();
-            switchKalenderSem('ganjil'); renderInfoHub(); renderKegiatan(); renderPerpus();
-            alert(`Berhasil menyimpan ${files.length || 1} item ke ruang tujuan!`);
+            renderInfoHub();
+            renderKegiatan();
+            renderPerpus();
+            renderKaryaUploads();
+            alert(`Berhasil mengunggah ${files.length || 1} dokumen oleh ${uploader} ke ruang tujuan!`);
         }
+
+        function openTextOnlyModal(room) {
+            openUniversalUpload(room, 'berita');
+        }
+
         async function deleteUpload(id) {
+            const item = allUploads.find(x => x.id === id);
+            const canDel = item && (isAdminActive() || (isPtkLoggedIn() && item.uploader === getActivePtkName()));
+            if (!canDel) return alert('Hanya Admin atau PTK yang mengunggah dokumen ini yang dapat menghapusnya.');
             if (!confirm('Hapus item ini?')) return;
             await dbDel('uploads', id);
             allUploads = await dbAll('uploads');
-            renderBunga();
-            renderMiniCalendar();
-            switchKalenderSem('ganjil'); renderInfoHub(); renderKegiatan(); renderPerpus();
+            renderBunga(); renderInfoHub(); renderKegiatan(); renderPerpus(); renderKaryaUploads();
         }
         function openMediaById(id) {
             const m = MEDIA_LOOKUP[id];
@@ -1509,53 +1836,201 @@
             openModal('modal-media');
         }
 
-        // ==================== 9. AREA KELAS ONLINE (1A–6B, AKUN, MEDIA & CHAT) ====================
+        // ==================== 9. AREA KELAS ONLINE (1A–6B, DAFTAR & LOGIN AKUN PER-PTK + PASSWORD) ====================
         const CLASSES = [
-            { id: '1A', shift: 'Shift 1 (Pagi) • 06.00–10.25 WIB' }, { id: '1B', shift: 'Shift 2 (Siang) • 10.30–14.30 WIB' },
-            { id: '2A', shift: 'Shift 1 (Pagi) • 06.00–11.00 WIB' }, { id: '2B', shift: 'Shift 2 (Siang) • 11.00–15.00 WIB' },
-            { id: '3A', shift: 'Shift 1 (Pagi) • 06.00–11.00 WIB' }, { id: '3B', shift: 'Shift 2 (Siang) • 11.00–15.00 WIB' },
-            { id: '4A', shift: 'Shift 1 (Pagi) • 06.00–11.35 WIB' }, { id: '4B', shift: 'Shift 2 (Siang) • 12.00–16.30 WIB' },
-            { id: '5A', shift: 'Shift 1 (Pagi) • 06.00–11.35 WIB' }, { id: '5B', shift: 'Shift 2 (Siang) • 12.00–16.30 WIB' },
-            { id: '6A', shift: 'Shift 1 (Pagi) • 06.00–12.10 WIB' }, { id: '6B', shift: 'Shift 2 (Siang) • 12.00–17.00 WIB' }
+            { id: '1A', teacher: 'Lina Sri Herawati, S.Pd.', shift: 'Shift 1 (Pagi) • 06.00–10.25 WIB' },
+            { id: '1B', teacher: 'Nina Herlina, S.Pd.', shift: 'Shift 2 (Siang) • 10.30–14.30 WIB' },
+            { id: '2A', teacher: 'Dede Eni Komanah, S.Pd.SD', shift: 'Shift 1 (Pagi) • 06.00–11.00 WIB' },
+            { id: '2B', teacher: 'Resa Mustika Febrianti, S.Pd., Gr.', shift: 'Shift 2 (Siang) • 11.00–15.00 WIB' },
+            { id: '3A', teacher: 'Hendra Setiawan Nugraha, S.Pd.', shift: 'Shift 1 (Pagi) • 06.00–11.00 WIB' },
+            { id: '3B', teacher: 'Nunung Nuratwati, S.Pd.', shift: 'Shift 2 (Siang) • 11.00–15.00 WIB' },
+            { id: '4A', teacher: 'Mohammad Satibi Nugraha, S.Pd.', shift: 'Shift 1 (Pagi) • 06.00–11.35 WIB' },
+            { id: '4B', teacher: 'Eni Sohaeni, S.Pd.', shift: 'Shift 2 (Siang) • 12.00–16.30 WIB' },
+            { id: '5A', teacher: 'Dhuma Puti Umama, S.Pd., Gr.', shift: 'Shift 1 (Pagi) • 06.00–11.35 WIB' },
+            { id: '5B', teacher: 'Elvira Rosalia, S.Pd., Gr.', shift: 'Shift 2 (Siang) • 12.00–16.30 WIB' },
+            { id: '6A', teacher: 'Hendri Aji Irfansyah, S.Pd., Gr.', shift: 'Shift 1 (Pagi) • 06.00–12.10 WIB' },
+            { id: '6B', teacher: 'Junaedi Sampurna, S.T., S.S.', shift: 'Shift 2 (Siang) • 12.00–17.00 WIB' }
         ];
         let activeClass = '6B';
-        let lmsUser = JSON.parse(localStorage.getItem('sdn5_lms_user') || 'null');
+        let authMode = 'register'; // 'register' (daftar akun baru) atau 'login' (masuk akun terdaftar)
+        let lmsUser = JSON.parse(sessionStorage.getItem('sdn5_lms_user') || 'null');
         let lmsMaterials = [];
 
+        function getPtkAccounts() {
+            return JSON.parse(localStorage.getItem('sdn5_ptk_accounts') || '{}');
+        }
+        function savePtkAccounts(acc) {
+            localStorage.setItem('sdn5_ptk_accounts', JSON.stringify(acc));
+        }
+
+        function switchAuthMode(mode) {
+            authMode = mode;
+            const regBtn = document.getElementById('tab-auth-register');
+            const logBtn = document.getElementById('tab-auth-login');
+            const confirmInp = document.getElementById('lms-pass-confirm');
+            const submitBtn = document.getElementById('lms-submit-btn');
+            const notice = document.getElementById('lms-auth-notice');
+            if (mode === 'register') {
+                regBtn.className = 'py-2 rounded-lg font-extrabold bg-navy-900 text-amber-400 transition';
+                logBtn.className = 'py-2 rounded-lg font-bold text-slate-600 hover:bg-white transition';
+                confirmInp.classList.remove('hidden');
+                confirmInp.required = true;
+                submitBtn.textContent = 'Daftar Akun & Masuk';
+                notice.innerHTML = '<strong>Daftar Akun Baru:</strong> Setiap PTK membuat akun pribadi dengan username/NIP dan password uniknya sendiri sebelum dapat login.';
+            } else {
+                logBtn.className = 'py-2 rounded-lg font-extrabold bg-navy-900 text-amber-400 transition';
+                regBtn.className = 'py-2 rounded-lg font-bold text-slate-600 hover:bg-white transition';
+                confirmInp.classList.add('hidden');
+                confirmInp.required = false;
+                submitBtn.textContent = 'Login ke Akun Saya';
+                notice.innerHTML = '<strong>Login Akun Terdaftar:</strong> Masuk menggunakan username/NIP dan password pribadi akun PTK Anda.';
+            }
+        }
+
+        function populatePtkSelect() {
+            const sel = document.getElementById('lms-ptk-select');
+            if (!sel) return;
+            sel.innerHTML = '<option value="">-- Pilih Nama PTK dari Direktori (' + TEACHERS.length + ' PTK) --</option>' +
+                TEACHERS.map((t, idx) => `<option value="${idx}">${escapeHtml(t.nama)} (${escapeHtml(t.jabatan)})</option>`).join('');
+        }
+        function toggleRoleExtraFields() {
+            const role = document.getElementById('lms-role').value;
+            const wrap = document.getElementById('ptk-select-wrap');
+            if (wrap) wrap.classList.toggle('hidden', role !== 'PTK');
+            if (role === 'PTK') populatePtkSelect();
+        }
+        function onSelectPtkAccount() {
+            const idx = document.getElementById('lms-ptk-select').value;
+            if (idx === '') return;
+            const t = TEACHERS[parseInt(idx, 10)];
+            if (!t) return;
+            document.getElementById('lms-name').value = t.nama;
+            const suggestedUser = (t.nip && t.nip !== '-') ? t.nip.replace(/\s+/g, '') : t.nama.split(',')[0].toLowerCase().replace(/[^a-z0-9]+/g, '.');
+            const accounts = getPtkAccounts();
+            const existing = Object.values(accounts).find(a => a.name.toLowerCase() === t.nama.toLowerCase());
+            document.getElementById('lms-username').value = existing ? existing.username : suggestedUser;
+            const m = (t.bidang || '').match(/Kelas\s+([1-6][AB])/i);
+            document.getElementById('lms-user-class').value = m ? m[1].toUpperCase() : 'ALL';
+        }
+        function openAuthForPtk(preferredMode) {
+            document.getElementById('lms-role').value = 'PTK';
+            toggleRoleExtraFields();
+            const accounts = getPtkAccounts();
+            const hasAnyPtkAccount = Object.keys(accounts).length > 0;
+            switchAuthMode(preferredMode || (hasAnyPtkAccount ? 'login' : 'register'));
+            openModal('modal-lms-auth');
+        }
         function renderLmsUserBar() {
             const bar = document.getElementById('lms-user-bar');
+            const navLabel = document.getElementById('nav-user-login-label');
+            const navBtn = document.getElementById('nav-user-login-btn');
             if (lmsUser) {
-                bar.innerHTML = `<span class="px-3 py-1.5 rounded-xl bg-navy-800 border border-slate-700 text-xs font-bold text-emerald-300">${escapeHtml(lmsUser.role)}: ${escapeHtml(lmsUser.name)}</span>
-                    <button onclick="lmsUser=null; localStorage.removeItem('sdn5_lms_user'); renderLmsUserBar();" class="px-3 py-1.5 rounded-xl bg-red-600/80 text-white text-xs font-bold">Keluar</button>`;
+                const clsTxt = lmsUser.classId && lmsUser.classId !== 'ALL' ? ` • Kelas ${lmsUser.classId}` : '';
+                bar.innerHTML = `<span class="px-3 py-1.5 rounded-xl bg-navy-800 border border-slate-700 text-xs font-bold text-emerald-300">${escapeHtml(lmsUser.role)}: ${escapeHtml(lmsUser.name)}${escapeHtml(clsTxt)}</span>
+                    <button onclick="logoutLmsUser()" class="px-3 py-1.5 rounded-xl bg-red-600/80 text-white text-xs font-bold">Keluar</button>`;
+                if (navLabel) navLabel.textContent = `${lmsUser.role}: ${lmsUser.name.split(',')[0]}`;
+                if (navBtn) navBtn.onclick = () => { if (confirm('Keluar dari akun pengguna saat ini?')) logoutLmsUser(); };
             } else {
-                bar.innerHTML = `<button onclick="openModal('modal-lms-auth')" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs">Masuk / Daftar Akun (Guru, Ortu, Siswa)</button>`;
+                bar.innerHTML = `<button onclick="openAuthForPtk('register')" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs">Daftar / Login Akun PTK</button>
+                    <button onclick="openModal('modal-lms-auth')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white border border-slate-700 font-bold text-xs">Login Ortu / Siswa</button>`;
+                if (navLabel) navLabel.textContent = 'Daftar / Login';
+                if (navBtn) navBtn.onclick = () => openAuthForPtk('register');
             }
+        }
+        function logoutLmsUser() {
+            lmsUser = null;
+            sessionStorage.removeItem('sdn5_lms_user');
+            renderLmsUserBar();
+            renderBunga();
+            renderInfoHub();
+            renderKegiatan();
+            renderPerpus();
         }
         function handleLmsAuth(e) {
             e.preventDefault();
             const role = document.getElementById('lms-role').value;
             const name = document.getElementById('lms-name').value.trim();
-            const username = document.getElementById('lms-username').value.trim();
-            lmsUser = { role, name, username };
-            localStorage.setItem('sdn5_lms_user', JSON.stringify(lmsUser));
+            const username = document.getElementById('lms-username').value.trim().toLowerCase();
+            const classId = document.getElementById('lms-user-class').value;
+            const pass = document.getElementById('lms-pass').value;
+            const passConfirm = document.getElementById('lms-pass-confirm').value;
+
+            if (pass.length < 4) {
+                return alert('Password minimal 4 karakter.');
+            }
+
+            if (role === 'PTK') {
+                const matchedPtk = TEACHERS.find(t => t.nama.toLowerCase() === name.toLowerCase());
+                if (!matchedPtk) {
+                    return alert('Nama PTK harus sesuai dengan daftar PTK resmi SDN 5 Nagrikaler.');
+                }
+                const accounts = getPtkAccounts();
+
+                if (authMode === 'register') {
+                    if (pass !== passConfirm) {
+                        return alert('Konfirmasi password tidak cocok.');
+                    }
+                    const alreadyByName = Object.values(accounts).find(a => a.name.toLowerCase() === matchedPtk.nama.toLowerCase());
+                    if (alreadyByName || accounts[username]) {
+                        return alert('Akun untuk PTK atau username tersebut sudah terdaftar. Silakan pindah ke tab "2. Login Akun" dan masukkan password pribadi Anda.');
+                    }
+                    accounts[username] = {
+                        name: matchedPtk.nama,
+                        username,
+                        password: pass,
+                        classId
+                    };
+                    savePtkAccounts(accounts);
+                    lmsUser = { role: 'PTK', name: matchedPtk.nama, username, classId };
+                    sessionStorage.setItem('sdn5_lms_user', JSON.stringify(lmsUser));
+                    e.target.reset();
+                    closeModal('modal-lms-auth');
+                    renderLmsUserBar();
+                    renderBunga(); renderInfoHub(); renderKegiatan(); renderPerpus();
+                    if (classId && classId !== 'ALL') selectClass(classId);
+                    alert(`Akun PTK pribadi untuk ${matchedPtk.nama} berhasil didaftarkan! Anda kini dapat mengunggah dokumen ke seluruh ruang di website.`);
+                    return;
+                } else {
+                    const acc = accounts[username] || Object.values(accounts).find(a => a.name.toLowerCase() === matchedPtk.nama.toLowerCase() && a.username === username);
+                    if (!acc) {
+                        return alert('Akun PTK belum terdaftar! Silakan daftar akun dan password pribadi Anda terlebih dahulu pada tab "1. Daftar Akun Baru".');
+                    }
+                    if (acc.password !== pass) {
+                        return alert('Password salah! Setiap PTK menggunakan password akun pribadinya masing-masing.');
+                    }
+                    lmsUser = { role: 'PTK', name: acc.name, username: acc.username, classId: acc.classId || classId };
+                    sessionStorage.setItem('sdn5_lms_user', JSON.stringify(lmsUser));
+                    e.target.reset();
+                    closeModal('modal-lms-auth');
+                    renderLmsUserBar();
+                    renderBunga(); renderInfoHub(); renderKegiatan(); renderPerpus();
+                    if (lmsUser.classId && lmsUser.classId !== 'ALL') selectClass(lmsUser.classId);
+                    alert(`Login berhasil! Selamat datang kembali, ${acc.name}.`);
+                    return;
+                }
+            }
+
+            // Orang Tua / Siswa
+            lmsUser = { role, name, username, classId };
+            sessionStorage.setItem('sdn5_lms_user', JSON.stringify(lmsUser));
+            e.target.reset();
             closeModal('modal-lms-auth');
             renderLmsUserBar();
-        }
-        function quickLmsLogin(role, name) {
-            lmsUser = { role, name, username: role.toLowerCase() + '_demo' };
-            localStorage.setItem('sdn5_lms_user', JSON.stringify(lmsUser));
-            closeModal('modal-lms-auth');
-            renderLmsUserBar();
+            if (classId && classId !== 'ALL') selectClass(classId);
         }
         function renderClassSelectors() {
             document.getElementById('class-selector-bar').innerHTML = CLASSES.map(c =>
-                `<button onclick="selectClass('${c.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${c.id === activeClass ? 'bg-amber-400 text-navy-950' : 'bg-navy-900 text-slate-300 border border-slate-800 hover:border-amber-400'}">Kelas ${c.id}</button>`
+                `<button onclick="selectClass('${c.id}')" class="px-3 py-2 rounded-xl text-left transition ${c.id === activeClass ? 'bg-amber-400 text-navy-950 font-extrabold shadow' : 'bg-navy-900 text-slate-200 border border-slate-800 hover:border-amber-400'}">
+                    <span class="text-xs font-extrabold block">Kelas ${c.id}</span>
+                    <span class="text-[10px] ${c.id === activeClass ? 'text-navy-900 font-bold' : 'text-slate-400'} block truncate max-w-[165px]">${escapeHtml(c.teacher)}</span>
+                </button>`
             ).join('');
         }
         function selectClass(cid) {
             activeClass = cid;
             const c = CLASSES.find(x => x.id === cid);
             document.getElementById('lms-class-title').textContent = 'Ruang Kelas Online ' + cid;
+            document.getElementById('lms-class-teacher').textContent = 'Wali Kelas: ' + c.teacher;
             document.getElementById('lms-class-meta').textContent = c.shift;
             document.getElementById('chat-class-badge').textContent = cid;
             renderClassSelectors();
@@ -1563,9 +2038,9 @@
             renderClassChat();
         }
         function openLmsMaterialModal() {
-            if (!lmsUser || lmsUser.role !== 'Guru') {
-                alert('Khusus akun Guru yang dapat mengunggah media pembelajaran. Silakan masuk sebagai Guru.');
-                return openModal('modal-lms-auth');
+            if (!lmsUser || (lmsUser.role !== 'PTK' && lmsUser.role !== 'Guru')) {
+                alert('Khusus akun PTK terdaftar yang dapat menambahkan materi/tugas kelas. Silakan daftar atau login akun PTK Anda.');
+                return openAuthForPtk('login');
             }
             document.getElementById('lms-mat-class').textContent = activeClass;
             openModal('modal-lms-material');
@@ -1574,37 +2049,36 @@
             e.preventDefault();
             const mapel = document.getElementById('lm-mapel').value.trim();
             const judul = document.getElementById('lm-judul').value.trim();
+            const desc = document.getElementById('lm-desc').value.trim();
             const url = document.getElementById('lm-url').value.trim();
-            const files = Array.from(document.getElementById('lm-files').files || []);
             const date = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-            if (files.length) {
-                for (let i = 0; i < files.length; i++) {
-                    await dbPut('lms_materials', { id: 'lm-' + Date.now() + '-' + i, classId: activeClass, mapel, judul: files.length > 1 ? `${judul} (${i+1})` : judul, author: lmsUser.name, date, blob: files[i], fileName: files[i].name, url });
-                }
-            } else {
-                await dbPut('lms_materials', { id: 'lm-' + Date.now(), classId: activeClass, mapel, judul, author: lmsUser.name, date, url });
-            }
+            await dbPut('lms_materials', { id: 'lm-' + Date.now(), classId: activeClass, mapel, judul, desc, author: lmsUser.name, date, url });
             lmsMaterials = await dbAll('lms_materials');
             e.target.reset();
             closeModal('modal-lms-material');
             renderLmsMaterials();
         }
         function renderLmsMaterials() {
+            const c = CLASSES.find(x => x.id === activeClass);
             const list = lmsMaterials.filter(m => m.classId === activeClass).reverse();
             const el = document.getElementById('lms-materials-list');
             if (!list.length) {
-                el.innerHTML = `<div class="p-6 rounded-2xl bg-navy-950/70 border border-dashed border-slate-700 text-center text-xs text-slate-400">Belum ada media pembelajaran di Kelas ${activeClass}. Guru dapat mengunggah modul PDF, PPT, foto, atau video pembelajaran.</div>`;
+                el.innerHTML = `<div class="p-6 rounded-2xl bg-navy-950/70 border border-dashed border-slate-700 text-center text-xs text-slate-300 space-y-1">
+                    <strong class="text-amber-400 block">Wali Kelas ${activeClass}: ${escapeHtml(c.teacher)}</strong>
+                    <p class="text-slate-400">Belum ada tugas atau ringkasan materi teks di Kelas ${activeClass}. Wali kelas dapat membagikan instruksi pembelajaran melalui tombol <em>Guru: Tambah Info/Tugas Teks</em>.</p>
+                </div>`;
                 return;
             }
             el.innerHTML = list.map(m => {
-                const href = m.blob ? URL.createObjectURL(m.blob) : (m.url || '#');
-                return `<div class="p-3.5 rounded-2xl bg-navy-950 border border-slate-800 flex items-center justify-between gap-3 text-xs">
+                const action = m.url ? `<a href="${escapeHtml(m.url)}" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-navy-950 font-extrabold shrink-0">Buka Tautan ↗</a>` : '';
+                return `<div class="p-3.5 rounded-2xl bg-navy-950 border border-slate-800 flex items-start justify-between gap-3 text-xs">
                     <div>
                         <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold text-[10px]">${escapeHtml(m.mapel)}</span>
                         <h5 class="font-bold text-white mt-1">${escapeHtml(m.judul)}</h5>
-                        <span class="text-[10px] text-slate-400">Oleh ${escapeHtml(m.author)} • ${escapeHtml(m.date)}</span>
+                        ${m.desc ? `<p class="text-slate-300 mt-1">${escapeHtml(m.desc)}</p>` : ''}
+                        <span class="text-[10px] text-slate-400 block mt-1">Oleh ${escapeHtml(m.author)} • ${escapeHtml(m.date)}</span>
                     </div>
-                    <a href="${href}" ${m.blob ? `download="${escapeHtml(m.fileName)}"` : 'target="_blank"'} class="px-3 py-1.5 rounded-lg bg-emerald-500 text-navy-950 font-extrabold shrink-0">Akses</a>
+                    ${action}
                 </div>`;
             }).join('');
         }
@@ -1617,7 +2091,7 @@
                 return;
             }
             box.innerHTML = msgs.map(m => {
-                const badge = m.role === 'Guru' ? 'bg-blue-500/25 text-blue-300' : m.role === 'Orang Tua' ? 'bg-emerald-500/25 text-emerald-300' : 'bg-amber-500/25 text-amber-300';
+                const badge = (m.role === 'PTK' || m.role === 'Guru') ? 'bg-blue-500/25 text-blue-300' : m.role === 'Orang Tua' ? 'bg-emerald-500/25 text-emerald-300' : 'bg-amber-500/25 text-amber-300';
                 return `<div class="p-2.5 rounded-xl bg-navy-950 border border-slate-800">
                     <div class="flex items-center justify-between mb-1">
                         <span class="font-bold text-white">${escapeHtml(m.name)} <span class="px-1.5 py-0.5 rounded text-[9px] ${badge}">${escapeHtml(m.role)}</span></span>
@@ -1630,7 +2104,7 @@
         }
         function sendClassChat(e) {
             e.preventDefault();
-            if (!lmsUser) { alert('Silakan masuk atau daftar akun terlebih dahulu untuk mengirim pesan.'); return openModal('modal-lms-auth'); }
+            if (!lmsUser) { alert('Silakan login terlebih dahulu untuk mengirim pesan.'); return openAuthForPtk('login'); }
             const inp = document.getElementById('lms-chat-input');
             const msgs = JSON.parse(localStorage.getItem(getChatKey()) || '[]');
             msgs.push({ name: lmsUser.name, role: lmsUser.role, text: inp.value.trim(), time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) });
@@ -1639,7 +2113,7 @@
             renderClassChat();
         }
 
-        // ==================== 10. EKSKUL (LITERASI, PRAMUKA, ENGLISH) & PERPUSTAKAAN ====================
+        // ==================== 10. EKSKUL (LITERASI, PRAMUKA, ENGLISH) & PERPUSTAKAAN (DENGAN SEE MORE) ====================
         let kegiatanFilter = 'all', kegiatanShowAll = false;
         function filterKegiatan(cat, btn) {
             kegiatanFilter = cat;
@@ -1687,6 +2161,24 @@
                 date: '2026',
                 mediaUrl: ASSETS.book1,
                 builtin: true
+            },
+            {
+                id: 'pramuka-default',
+                room: 'ekskul-pramuka',
+                type: 'berita',
+                title: 'Latihan Rutin Pramuka Siaga & Penggalang Gugus Depan SDN 5 Nagrikaler',
+                desc: 'Pembinaan karakter disiplin, kemandirian, tali-temali, PBB, dan kepedulian alam setiap hari Sabtu di lingkungan sekolah.',
+                date: '2026/2027',
+                builtin: true
+            },
+            {
+                id: 'english-default',
+                room: 'ekskul-english',
+                type: 'berita',
+                title: 'SDN 5 Nagrikaler English Club — Fun Speaking & Storytelling',
+                desc: 'Ekstrakurikuler Bahasa Inggris setiap Sabtu pukul 08.00 WIB yang dibina oleh Junaedi Sampurna, S.T., S.S. untuk melatih kepercayaan diri berbicara bahasa Inggris.',
+                date: '2026/2027',
+                builtin: true
             }
         ];
 
@@ -1694,23 +2186,25 @@
             const rooms = ['ekskul-literasi', 'ekskul-pramuka', 'ekskul-english'];
             const combined = [...allUploads.filter(x => rooms.includes(x.room)).reverse(), ...BUILTIN_LITERASI_ITEMS];
             const list = combined.filter(x => kegiatanFilter === 'all' || x.room === 'ekskul-' + kegiatanFilter);
-            document.getElementById('kegiatan-count').textContent = `${list.length} dokumentasi`;
+            document.getElementById('kegiatan-count').textContent = `${list.length} item`;
             const grid = document.getElementById('kegiatan-grid');
             const sm = document.getElementById('kegiatan-seemore');
-            if (!list.length) {
-                grid.innerHTML = `<div class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center text-xs text-slate-500">Klik <strong>+ Upload Masal Foto / Dokumen</strong> di atas untuk menambahkan dokumentasi Literasi, Pramuka, atau English Club (mendukung pilih banyak foto sekaligus).</div>`;
-                sm.classList.add('hidden'); return;
-            }
-            const vis = kegiatanShowAll ? list : list.slice(0, 6);
+            const vis = kegiatanShowAll ? list : list.slice(0, 3);
             grid.innerHTML = vis.map(renderUploadCard).join('');
-            if (list.length > 6) {
+            if (list.length > 3) {
                 sm.classList.remove('hidden');
-                sm.innerHTML = `<button onclick="kegiatanShowAll=!kegiatanShowAll; renderKegiatan();" class="px-4 py-2 rounded-xl bg-navy-900 text-amber-400 font-bold text-xs">${kegiatanShowAll ? 'See Less' : `See More (+${list.length - 6} Foto)`}</button>`;
+                sm.innerHTML = `<button onclick="kegiatanShowAll=!kegiatanShowAll; renderKegiatan();" class="px-5 py-2 rounded-xl bg-navy-900 text-amber-400 font-bold text-xs">${kegiatanShowAll ? 'See Less' : `See More (+${list.length - 3} Lainnya)`}</button>`;
             } else sm.classList.add('hidden');
             lucide.createIcons();
         }
 
-        let perpusFilter = 'all';
+        const BUILTIN_PERPUS_ITEMS = [
+            { id: 'perp-1', room: 'perpustakaan', type: 'buku', title: 'Katumbiri di Balik Kaca Mata — Nurhayati, S.Pd., M.Pd.', desc: 'Buku cerita anak inspiratif tentang kecintaan pada seni tari Jaipong dan keberanian tampil percaya diri (Kamila Press).', date: 'Koleksi Utama', fileName: 'Katalog Buku Karya Kepsek', builtin: true },
+            { id: 'perp-2', room: 'perpustakaan', type: 'buku', title: 'Merajut Aksara: Mengukir Jiwa, Budi, dan Rasa', desc: 'Antologi 22 cerita pendek anak karya kolaborasi Kepala Sekolah, Guru, Pustakawan, dan Siswa SDN 5 Nagrikaler.', date: 'Koleksi Utama', fileName: 'Antologi 22 Cerpenak', builtin: true },
+            { id: 'perp-3', room: 'perpustakaan', type: 'buku', title: 'Mata Air Aksara — Antologi Puisi Rekor MURI', desc: 'Kumpulan puisi dedikasi untuk guru oleh Gol A Gong, dkk. (termasuk karya Kepala SDN 5 Nagrikaler).', date: 'Rekor MURI 2026', fileName: 'SIP Publishing & IGI', builtin: true },
+            { id: 'perp-4', room: 'perpustakaan', type: 'berita', title: '1.053 Eksemplar Buku Bacaan & Modul Pendamping KSP', desc: 'Tersedia di Perpustakaan Sekolah dan 2 Saung Literasi SDN 5 Nagrikaler untuk mendukung Gerakan Literasi Sekolah.', date: 'T.A. 2026/2027', builtin: true }
+        ];
+        let perpusFilter = 'all', perpusShowAll = false;
         function filterPerpus(cat, btn) {
             perpusFilter = cat;
             document.querySelectorAll('.perpus-filter').forEach(b => b.className = 'perpus-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-navy-800 text-slate-300 border border-slate-700');
@@ -1719,13 +2213,20 @@
         }
         function renderPerpus() {
             const q = (document.getElementById('search-perpus').value || '').toLowerCase();
-            const list = allUploads.filter(x => x.room === 'perpustakaan' && (perpusFilter === 'all' || x.type === perpusFilter) && (!q || `${x.title} ${x.desc}`.toLowerCase().includes(q))).reverse();
+            const combined = [...allUploads.filter(x => x.room === 'perpustakaan').reverse(), ...BUILTIN_PERPUS_ITEMS];
+            const list = combined.filter(x => (perpusFilter === 'all' || x.type === perpusFilter) && (!q || `${x.title} ${x.desc}`.toLowerCase().includes(q)));
             const grid = document.getElementById('perpus-grid');
-            grid.innerHTML = list.length ? list.map(renderUploadCard).join('') : `<div class="col-span-full bg-navy-950/60 border border-dashed border-slate-700 rounded-2xl p-8 text-center text-xs text-slate-400">Belum ada koleksi tambahan. Gunakan tombol <strong>+ Upload Buku / Foto / Video</strong> untuk mengisi Perpustakaan Digital.</div>`;
+            const sm = document.getElementById('perpus-seemore');
+            const vis = (perpusShowAll || q) ? list : list.slice(0, 3);
+            grid.innerHTML = vis.length ? vis.map(renderUploadCard).join('') : `<div class="col-span-full bg-navy-950/60 border border-dashed border-slate-700 rounded-2xl p-8 text-center text-xs text-slate-400">Tidak ditemukan katalog yang sesuai.</div>`;
+            if (!q && list.length > 3) {
+                sm.classList.remove('hidden');
+                sm.innerHTML = `<button onclick="perpusShowAll=!perpusShowAll; renderPerpus();" class="px-5 py-2 rounded-xl bg-amber-400 text-navy-950 font-extrabold text-xs">${perpusShowAll ? 'See Less' : `See More (+${list.length - 3} Koleksi Lainnya)`}</button>`;
+            } else sm.classList.add('hidden');
             lucide.createIcons();
         }
 
-        // ==================== 11. BUKU & DIREKTORI 22 PTK (DENGAN SEE MORE) ====================
+        // ==================== 11. BUKU & DIREKTORI PTK (DENGAN TAMBAH/EDIT GURU, GANTI FOTO PROFIL & SEE MORE) ====================
         const BOOKS_INFO = {
             katumbiri: {
                 tag: 'Karya Kepala Sekolah • Kamila Press',
@@ -1761,20 +2262,20 @@
             openModal('modal-book');
         }
 
-        const TEACHERS = [
+        const DEFAULT_TEACHERS = [
             { nama: "Nurhayati, S.Pd., M.Pd.", nip: "197607011999032003", status: "PNS", kategori: "pimpinan", jabatan: "Kepala Sekolah", bidang: "Pimpinan Satuan Pendidikan", pendidikan: "S2 Pendidikan Dasar - UNJ", motto: "Always learning, always evolving, always delivering value.", driveId: "1UShZHASpJWOaFm6AGx0NUa4Rvr8mBGIf" },
-            { nama: "Lina Sri Herawati, S.Pd.", nip: "197608302008012004", status: "PNS", kategori: "guru-kelas", jabatan: "Guru Kelas", bidang: "Kelas 1A / 1B", pendidikan: "S1 UNUNUS", motto: "Mengajar dengan hati, mendidik dengan keteladanan.", driveId: "19_XkDNON5Sb4EqB-KzH5ryHjMZHuYY_2" },
-            { nama: "Nina Herlina, S.Pd.", nip: "19670315200604206", status: "PNS", kategori: "guru-kelas", jabatan: "Guru Kelas", bidang: "Kelas 1A / 1B", pendidikan: "S1 PGSD", motto: "Guru bukan sebagai profesi, tapi pengabdian.", driveId: "1jbnRs0kQ_rWgZJNwZZrMjykTrfvglhGU" },
-            { nama: "Dede Eni Komanah, S.Pd.SD", nip: "196806292007012004", status: "PNS", kategori: "guru-kelas", jabatan: "Guru Kelas", bidang: "Kelas 2A / 2B", pendidikan: "S1 PGSD", motto: "Mengajar dengan sepenuh hati, bahagia dan kasih sayang.", driveId: "1sHDAp6pLkNzqm61Y69upwvDmM6viwvqT" },
-            { nama: "Resa Mustika Febrianti, S.Pd., Gr.", nip: "NUPTK. 3556777678230172", status: "Honorer / Non-ASN", kategori: "guru-kelas", jabatan: "Guru Kelas", bidang: "Kelas 2A / 2B", pendidikan: "S1 PBI", motto: "Bukan guru yang sempurna, tapi guru yang terus bertumbuh.", driveId: "1cSTy9IpNeC9DpF0FoJP98iJRVig4K3sC" },
-            { nama: "Hendra Setiawan Nugraha, S.Pd.", nip: "199208052025211077", status: "PPPK", kategori: "guru-kelas", jabatan: "Guru Kelas", bidang: "Kelas 3A / 3B", pendidikan: "S1 PGSD", motto: "Tetap semangat yeah.....", driveId: "1IuvYGjrljzpzhU1hlZ3GWEVl65raMinS" },
-            { nama: "Nunung Nuratwati, S.Pd.", nip: "196807052000032004", status: "PNS", kategori: "guru-kelas", jabatan: "Guru Kelas", bidang: "Kelas 3A / 3B", pendidikan: "S1 PGSD", motto: "Mendidik dengan ketulusan demi masa depan anak bangsa.", driveId: "1Zm_8XbuwnwbozcBP2RxMh-xEah2c1OZm" },
-            { nama: "Eni Sohaeni, S.Pd.", nip: "-", status: "PNS", kategori: "guru-kelas", jabatan: "Guru Kelas", bidang: "Kelas 4A / 4B", pendidikan: "S1 PGSD", motto: "Mendidik dengan ketulusan demi masa depan anak bangsa.", driveId: "1ha-VU5ZdKvUlrq9GJPfFZHnvN8hjfYrV" },
-            { nama: "Mohammad Satibi Nugraha, S.Pd.", nip: "-", status: "Honorer / Non-ASN", kategori: "guru-kelas", jabatan: "Guru Kelas", bidang: "Kelas 4A / 4B", pendidikan: "S1 PAI", motto: "Didiklah anak-anakmu sesuai dengan zamannya.", driveId: "1lFdntPMzHXmcCWlWvIPshev_SAeqOkxy" },
-            { nama: "Elvira Rosalia, S.Pd., Gr.", nip: "199903172025212046", status: "PPPK", kategori: "guru-kelas", jabatan: "Guru Kelas", bidang: "Kelas 5A / 5B", pendidikan: "S1 PGSD", motto: "Pendidikan terbaik dimulai dari guru yang mau terus belajar.", driveId: "1itVW6sBx4m4e6ZRZWVQXTbaG9APmRIe3" },
-            { nama: "Dhuma Puti Umama, S.Pd., Gr.", nip: "200001242025212040", status: "PPPK", kategori: "guru-kelas", jabatan: "Guru Kelas", bidang: "Kelas 5A / 5B", pendidikan: "S1 PGSD", motto: "Berani mencoba dan terus bertumbuh.", driveId: "1bn9jddLjMJTT6e20x-h6bLLU13cx7Sze" },
-            { nama: "Hendri Aji Irfansyah, S.Pd., Gr.", nip: "1560774675130263", status: "PNS", kategori: "guru-kelas", jabatan: "Guru Kelas", bidang: "Kelas 6A / 6B", pendidikan: "S1 Pendidikan Bahasa Indonesia", motto: "Semangat berkarya untuk generasi bangsa.", driveId: "17BZe5L59nm0bBKjpXdxrdopGjXs-ZkyG" },
-            { nama: "Junaedi Sampurna, S.T., S.S.", nip: "-", status: "Honorer / Non-ASN", kategori: "guru-kelas", jabatan: "Guru Kelas & Pembina", bidang: "Kelas 6B & Pembina English Club", pendidikan: "S1 Teknik Sipil (UNDIP) & S1 Sastra Inggris (STBA)", motto: "Mengajar dengan cerita, makna, dan keteladanan.", driveId: "" },
+            { nama: "Lina Sri Herawati, S.Pd.", nip: "197608302008012004", status: "PNS", kategori: "guru-kelas", jabatan: "Guru Kelas 1A", bidang: "Kelas 1A", pendidikan: "S1 UNUNUS", motto: "Mengajar dengan hati, mendidik dengan keteladanan.", driveId: "19_XkDNON5Sb4EqB-KzH5ryHjMZHuYY_2" },
+            { nama: "Nina Herlina, S.Pd.", nip: "19670315200604206", status: "PNS", kategori: "guru-kelas", jabatan: "Guru Kelas 1B", bidang: "Kelas 1B", pendidikan: "S1 PGSD", motto: "Guru bukan sebagai profesi, tapi pengabdian.", driveId: "1jbnRs0kQ_rWgZJNwZZrMjykTrfvglhGU" },
+            { nama: "Dede Eni Komanah, S.Pd.SD", nip: "196806292007012004", status: "PNS", kategori: "guru-kelas", jabatan: "Guru Kelas 2A", bidang: "Kelas 2A", pendidikan: "S1 PGSD", motto: "Mengajar dengan sepenuh hati, bahagia dan kasih sayang.", driveId: "1sHDAp6pLkNzqm61Y69upwvDmM6viwvqT" },
+            { nama: "Resa Mustika Febrianti, S.Pd., Gr.", nip: "NUPTK. 3556777678230172", status: "Honorer / Non-ASN", kategori: "guru-kelas", jabatan: "Guru Kelas 2B", bidang: "Kelas 2B", pendidikan: "S1 PBI", motto: "Bukan guru yang sempurna, tapi guru yang terus bertumbuh.", driveId: "1cSTy9IpNeC9DpF0FoJP98iJRVig4K3sC" },
+            { nama: "Hendra Setiawan Nugraha, S.Pd.", nip: "199208052025211077", status: "PPPK", kategori: "guru-kelas", jabatan: "Guru Kelas 3A", bidang: "Kelas 3A", pendidikan: "S1 PGSD", motto: "Tetap semangat yeah.....", driveId: "1IuvYGjrljzpzhU1hlZ3GWEVl65raMinS" },
+            { nama: "Nunung Nuratwati, S.Pd.", nip: "196807052000032004", status: "PNS", kategori: "guru-kelas", jabatan: "Guru Kelas 3B", bidang: "Kelas 3B", pendidikan: "S1 PGSD", motto: "Mendidik dengan ketulusan demi masa depan anak bangsa.", driveId: "1Zm_8XbuwnwbozcBP2RxMh-xEah2c1OZm" },
+            { nama: "Mohammad Satibi Nugraha, S.Pd.", nip: "-", status: "Honorer / Non-ASN", kategori: "guru-kelas", jabatan: "Guru Kelas 4A", bidang: "Kelas 4A", pendidikan: "S1 PAI", motto: "Didiklah anak-anakmu sesuai dengan zamannya.", driveId: "1lFdntPMzHXmcCWlWvIPshev_SAeqOkxy" },
+            { nama: "Eni Sohaeni, S.Pd.", nip: "19610129 199703 2 001", status: "PNS", kategori: "guru-kelas", jabatan: "Guru Kelas 4B", bidang: "Kelas 4B", pendidikan: "S1 PGSD", motto: "Mendidik dengan ketulusan demi masa depan anak bangsa.", driveId: "1ha-VU5ZdKvUlrq9GJPfFZHnvN8hjfYrV" },
+            { nama: "Dhuma Puti Umama, S.Pd., Gr.", nip: "200001242025212040", status: "PPPK", kategori: "guru-kelas", jabatan: "Guru Kelas 5A", bidang: "Kelas 5A", pendidikan: "S1 PGSD", motto: "Berani mencoba dan terus bertumbuh.", driveId: "1bn9jddLjMJTT6e20x-h6bLLU13cx7Sze" },
+            { nama: "Elvira Rosalia, S.Pd., Gr.", nip: "199903172025212046", status: "PPPK", kategori: "guru-kelas", jabatan: "Guru Kelas 5B", bidang: "Kelas 5B", pendidikan: "S1 PGSD", motto: "Pendidikan terbaik dimulai dari guru yang mau terus belajar.", driveId: "1itVW6sBx4m4e6ZRZWVQXTbaG9APmRIe3" },
+            { nama: "Hendri Aji Irfansyah, S.Pd., Gr.", nip: "1560774675130263", status: "PNS", kategori: "guru-kelas", jabatan: "Guru Kelas 6A", bidang: "Kelas 6A", pendidikan: "S1 Pendidikan Bahasa Indonesia", motto: "Semangat berkarya untuk generasi bangsa.", driveId: "17BZe5L59nm0bBKjpXdxrdopGjXs-ZkyG" },
+            { nama: "Junaedi Sampurna, S.T., S.S.", nip: "NUPTK: 8834771672130402", status: "Honorer / Non-ASN", kategori: "guru-kelas", jabatan: "Guru Kelas 6B & Pembina", bidang: "Kelas 6B & Pembina English Club", pendidikan: "S1 Teknik Sipil (UNDIP) & S1 Sastra Inggris (STBA)", motto: "Mengajar dengan cerita, makna, dan keteladanan.", driveId: "" },
             { nama: "Sri Nurhayati, S.Pd.I.", nip: "NUPTK. 1548765666130112", status: "Honorer / Non-ASN", kategori: "guru-mapel", jabatan: "Guru Mapel", bidang: "PAI • Kelas 1–6", pendidikan: "S1 PAI", motto: "Belajar sampai akhir hayat, taqwa dan istiqomah.", driveId: "1doSY6XCjHLQmWlEzvRYGFI6yfBkHuOwT" },
             { nama: "Teti Suwarni, S.Pd.", nip: "196810052024212004", status: "PPPK", kategori: "guru-mapel", jabatan: "Guru Mapel", bidang: "PAI", pendidikan: "S1 PAI UIN", motto: "Belajarlah yang sungguh-sungguh agar cita-citamu tercapai.", driveId: "1tKiY_XQdKiKVDApu68KjCO7iL7Q8gecM" },
             { nama: "Guruh Henandar, S.Pd., Gr.", nip: "199105262025211065", status: "PPPK", kategori: "guru-mapel", jabatan: "Guru Mapel", bidang: "PJOK", pendidikan: "S1 PJOK", motto: "Bukan seberapa cepat berlari, tapi seberapa kuat bangkit.", driveId: "1nGfb4PPniYi80aeSlGxAyceKi52wA6Nm" },
@@ -1785,7 +2286,10 @@
             { nama: "Ace Ahmad", nip: "198905272025211096", status: "PPPK", kategori: "tendik", jabatan: "Penjaga Sekolah", bidang: "Kebersihan & Keamanan", pendidikan: "SMA", motto: "Lingkungan sekolah bersih, rapi, dan asri.", driveId: "1z0S_50Y9RZlAXDk3lLNrMJH2eZiwLoRH" },
             { nama: "Cucu Sumarsono", nip: "197105242025211028", status: "PPPK", kategori: "tendik", jabatan: "Penjaga Sekolah", bidang: "Kebersihan & Keamanan", pendidikan: "SMA", motto: "Menjaga kenyamanan dan keamanan lingkungan sekolah.", driveId: "11BoI39ie5S3j-aDrlzg6SpHbz_0J4MCM" }
         ];
-        let activeGuruCat = 'all', guruShowAll = false;
+        let TEACHERS = JSON.parse(localStorage.getItem('sdn5_teachers_v2') || 'null') || JSON.parse(JSON.stringify(DEFAULT_TEACHERS));
+        
+        let activeGuruCat = 'all', guruShowAll = false, currentGuruIdx = -1;
+
         function setGuruFilter(cat, btn) {
             activeGuruCat = cat; guruShowAll = true;
             document.querySelectorAll('.guru-filter').forEach(b => b.className = 'guru-filter px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200');
@@ -1794,19 +2298,24 @@
         }
         function getPhotoHtml(t, cls) {
             const init = t.nama.replace(/,.*/,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+            if (t.customPhoto) {
+                return `<div class="${cls} relative bg-navy-900 text-amber-400 flex items-center justify-center font-extrabold overflow-hidden"><img src="${t.customPhoto}" alt="${escapeHtml(t.nama)}" class="w-full h-full object-cover object-top"></div>`;
+            }
             if (!t.driveId) return `<div class="${cls} bg-navy-900 text-amber-400 flex items-center justify-center font-extrabold">${init}</div>`;
             return `<div class="${cls} relative bg-navy-900 text-amber-400 flex items-center justify-center font-extrabold overflow-hidden"><span>${init}</span>
                 <img src="https://drive.google.com/thumbnail?id=${t.driveId}&sz=w300" referrerpolicy="no-referrer" loading="lazy" onerror="handleDriveImgError(this,'${t.driveId}',300)" class="absolute inset-0 w-full h-full object-cover object-top"></div>`;
         }
         function renderGuru() {
+            const titleEl = document.getElementById('dir-heading-title');
+            if (titleEl) titleEl.textContent = `Direktori ${TEACHERS.length} Guru & Staf SDN 5 Nagrikaler`;
             const q = (document.getElementById('search-guru').value || '').toLowerCase().trim();
-            const filtered = TEACHERS.filter(t => (activeGuruCat === 'all' || t.kategori === activeGuruCat) && (!q || `${t.nama} ${t.jabatan} ${t.bidang} ${t.status}`.toLowerCase().includes(q)));
+            const filtered = TEACHERS.filter(t => (activeGuruCat === 'all' || t.kategori === activeGuruCat) && (!q || `${t.nama} ${t.jabatan} ${t.bidang} ${t.status} ${t.nip}`.toLowerCase().includes(q)));
             const vis = (guruShowAll || q) ? filtered : filtered.slice(0, 8);
             document.getElementById('guru-grid').innerHTML = vis.map(t => {
                 const i = TEACHERS.indexOf(t);
-                return `<div onclick="openGuruModal(${i})" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-amber-400 transition flex items-center gap-3">
+                return `<div onclick="openGuruModal(${i})" class="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 hover:border-amber-400 transition flex items-center gap-3 card-hover">
                     ${getPhotoHtml(t, 'w-12 h-12 rounded-xl text-sm shrink-0')}
-                    <div class="min-w-0">
+                    <div class="min-w-0 flex-1">
                         <h4 class="font-extrabold text-xs text-navy-950 truncate">${escapeHtml(t.nama)}</h4>
                         <p class="text-[11px] font-semibold text-crimson-600 truncate">${escapeHtml(t.jabatan)}</p>
                         <p class="text-[10px] text-slate-500 truncate">${escapeHtml(t.bidang)}</p>
@@ -1817,6 +2326,7 @@
             sm.innerHTML = (!q && filtered.length > 8) ? `<button onclick="guruShowAll=!guruShowAll; renderGuru();" class="px-4 py-2 rounded-xl bg-navy-900 text-amber-400 font-bold text-xs">${guruShowAll ? 'See Less' : `See More — Tampilkan Semua ${filtered.length} PTK`}</button>` : '';
         }
         function openGuruModal(i) {
+            currentGuruIdx = i;
             const t = TEACHERS[i];
             document.getElementById('mg-status').textContent = t.status;
             document.getElementById('mg-nama').textContent = t.nama;
@@ -1827,6 +2337,105 @@
             document.getElementById('mg-motto').textContent = '"' + t.motto + '"';
             document.getElementById('mg-avatar').innerHTML = getPhotoHtml(t, 'w-full h-full text-lg');
             openModal('modal-guru');
+        }
+        function editCurrentGuru() {
+            closeModal('modal-guru');
+            openGuruEditor(currentGuruIdx);
+        }
+        function openGuruEditor(idx) {
+            if (!isAdminActive()) {
+                alert('Keamanan: Hanya Admin resmi yang ditunjuk yang dapat menambah atau mengedit data & foto profil PTK. Silakan login sebagai Admin.');
+                return openAdminModal();
+            }
+            document.getElementById('ge-index').value = idx;
+            document.getElementById('ge-photo-file').value = '';
+            const delBtn = document.getElementById('ge-delete-btn');
+            if (idx >= 0 && TEACHERS[idx]) {
+                const t = TEACHERS[idx];
+                document.getElementById('ge-modal-title').textContent = 'Edit Data & Foto Profil PTK';
+                document.getElementById('ge-nama').value = t.nama;
+                document.getElementById('ge-nip').value = t.nip;
+                document.getElementById('ge-status').value = t.status;
+                document.getElementById('ge-kategori').value = t.kategori;
+                document.getElementById('ge-jabatan').value = t.jabatan;
+                document.getElementById('ge-bidang').value = t.bidang;
+                document.getElementById('ge-edu').value = t.pendidikan;
+                document.getElementById('ge-motto').value = t.motto;
+                document.getElementById('ge-drive-id').value = t.driveId || '';
+                delBtn.classList.remove('hidden');
+            } else {
+                document.getElementById('ge-modal-title').textContent = 'Tambah Guru / Tendik Baru';
+                document.getElementById('ge-nama').value = '';
+                document.getElementById('ge-nip').value = '';
+                document.getElementById('ge-status').value = 'PNS';
+                document.getElementById('ge-kategori').value = 'guru-kelas';
+                document.getElementById('ge-jabatan').value = '';
+                document.getElementById('ge-bidang').value = '';
+                document.getElementById('ge-edu').value = '';
+                document.getElementById('ge-motto').value = '';
+                document.getElementById('ge-drive-id').value = '';
+                delBtn.classList.add('hidden');
+            }
+            openModal('modal-guru-editor');
+        }
+        function compressProfilePhoto(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        const maxSide = 260;
+                        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', 0.8));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        async function saveGuruEditor(e) {
+            e.preventDefault();
+            if (!isAdminActive()) return alert('Akses ditolak: Bukan Admin.');
+            const idx = parseInt(document.getElementById('ge-index').value, 10);
+            const photoFile = document.getElementById('ge-photo-file').files[0];
+            let customPhoto = (idx >= 0 && TEACHERS[idx]) ? (TEACHERS[idx].customPhoto || '') : '';
+            if (photoFile) {
+                customPhoto = await compressProfilePhoto(photoFile);
+            }
+            const record = {
+                nama: document.getElementById('ge-nama').value.trim(),
+                nip: document.getElementById('ge-nip').value.trim(),
+                status: document.getElementById('ge-status').value,
+                kategori: document.getElementById('ge-kategori').value,
+                jabatan: document.getElementById('ge-jabatan').value.trim(),
+                bidang: document.getElementById('ge-bidang').value.trim(),
+                pendidikan: document.getElementById('ge-edu').value.trim(),
+                motto: document.getElementById('ge-motto').value.trim(),
+                driveId: document.getElementById('ge-drive-id').value.trim(),
+                customPhoto
+            };
+            if (idx >= 0) TEACHERS[idx] = record;
+            else TEACHERS.push(record);
+            localStorage.setItem('sdn5_teachers_v2', JSON.stringify(TEACHERS));
+            closeModal('modal-guru-editor');
+            renderGuru();
+            populatePtkSelect();
+            alert('Data & foto profil PTK berhasil disimpan!');
+        }
+        function deleteGuruEntry() {
+            if (!isAdminActive()) return;
+            const idx = parseInt(document.getElementById('ge-index').value, 10);
+            if (idx >= 0 && confirm(`Hapus data ${TEACHERS[idx].nama}?`)) {
+                TEACHERS.splice(idx, 1);
+                localStorage.setItem('sdn5_teachers_v2', JSON.stringify(TEACHERS));
+                closeModal('modal-guru-editor');
+                renderGuru();
+            }
         }
 
         // ==================== 12. PENCARIAN GLOBAL LINTAS WEBSITE ====================
@@ -1847,7 +2456,7 @@
                 { title: 'Berita Kinerja Guru — Guru Tumbuh & Jamkrindo', href: '#berita-pusat', cat: 'Kinerja Guru', fn: "switchInfoTab('kinerja-guru')" },
                 { title: 'Kegiatan Kepala Sekolah & Rekor MURI Mata Air Aksara', href: '#berita-pusat', cat: 'Kepsek', fn: "switchInfoTab('kegiatan-kepsek')" },
                 { title: 'Pengelolaan Dana BOS Pusat (Bank BJB 0120236288100)', href: '#berita-pusat', cat: 'Dana BOS', fn: "switchInfoTab('dana-bos')" },
-                { title: 'Area Kelas Online 1A–6B, Akun Mandiri & Chat', href: '#kelas-online', cat: 'Kelas Online' },
+                { title: 'Area Kelas Online 1A–6B, Wali Kelas, Login Pengguna & Chat', href: '#kelas-online', cat: 'Kelas Online' },
                 { title: 'Perpustakaan Digital, Literasi, Pramuka & English Club', href: '#perpustakaan', cat: 'Literasi' },
                 { title: 'Tautan Dapodik & e-Rapor (localhost:8535/login)', href: '#lokasi', cat: 'Layanan Sistem' },
                 ...TEACHERS.map(t => ({ title: `${t.nama} — ${t.jabatan} (${t.bidang})`, href: '#direktori', cat: 'PTK' }))
@@ -1861,26 +2470,38 @@
             ).join('') : '<p class="py-4 text-center text-slate-400">Tidak ditemukan hasil untuk kata kunci tersebut.</p>';
         }
 
-        // ==================== 13. MODE ADMIN (EDIT TEKS LANGSUNG, TAMBAH MENU, ATUR E-RAPOR) ====================
+        // ==================== 13. KEAMANAN MODE ADMIN (HANYA ADMIN YANG DITUNJUK) ====================
+        const DESIGNATED_ADMINS = ['admin.sdn5', 'nurhayati', 'junaedi'];
+        function isAdminActive() {
+            return sessionStorage.getItem('sdn5_admin_verified') === '1' && document.body.classList.contains('admin-mode');
+        }
         function openAdminModal() {
-            if (document.body.classList.contains('admin-mode')) return;
+            if (isAdminActive()) return;
             openModal('modal-admin-login');
         }
         function verifyAdminPin() {
-            const pin = document.getElementById('admin-pin-input').value.trim();
-            if (pin !== '552026') return alert('PIN Admin salah! (Default: 552026)');
+            const adminId = (document.getElementById('admin-user-input').value || '').trim().toLowerCase();
+            const pin = (document.getElementById('admin-pin-input').value || '').trim();
+            if (!DESIGNATED_ADMINS.includes(adminId) || pin !== '552026') {
+                return alert('Akses ditolak! Hanya Admin resmi yang ditunjuk dengan ID & PIN yang sah yang dapat mengedit website.');
+            }
+            sessionStorage.setItem('sdn5_admin_verified', '1');
             document.body.classList.add('admin-mode');
             document.getElementById('admin-toolbar').classList.remove('hidden');
             document.querySelectorAll('[data-editable]').forEach(el => el.setAttribute('contenteditable', 'true'));
             closeModal('modal-admin-login');
-            alert('Mode Admin aktif! Bapak dapat langsung mengklik teks bertanda garis putus-putus untuk mengedit atau menambah menu baru.');
+            renderBunga(); renderInfoHub(); renderKegiatan(); renderPerpus();
+            alert('Verifikasi berhasil! Mode Admin aktif untuk: ' + adminId);
         }
         function exitAdminMode() {
+            sessionStorage.removeItem('sdn5_admin_verified');
             document.body.classList.remove('admin-mode');
             document.getElementById('admin-toolbar').classList.add('hidden');
             document.querySelectorAll('[data-editable]').forEach(el => el.removeAttribute('contenteditable'));
+            renderBunga(); renderInfoHub(); renderKegiatan(); renderPerpus();
         }
         function saveInlineEdits() {
+            if (!isAdminActive()) return alert('Hanya Admin yang ditunjuk yang dapat menyimpan perubahan.');
             const edits = {};
             document.querySelectorAll('[data-editable]').forEach(el => { edits[el.dataset.editable] = el.innerHTML; });
             localStorage.setItem('sdn5_inline_edits', JSON.stringify(edits));
@@ -1894,6 +2515,7 @@
             });
         }
         function resetInlineEdits() {
+            if (!isAdminActive()) return alert('Hanya Admin yang dapat mereset teks.');
             if (!confirm('Kembalikan seluruh teks ke standar awal?')) return;
             localStorage.removeItem('sdn5_inline_edits');
             location.reload();
@@ -1908,6 +2530,7 @@
         }
         function addCustomMenu(e) {
             e.preventDefault();
+            if (!isAdminActive()) return alert('Hanya Admin yang dapat menambah menu.');
             const menus = JSON.parse(localStorage.getItem('sdn5_custom_menus') || '[]');
             menus.push({ label: document.getElementById('cm-label').value.trim(), url: document.getElementById('cm-url').value.trim() });
             localStorage.setItem('sdn5_custom_menus', JSON.stringify(menus));
@@ -1915,6 +2538,7 @@
             renderCustomMenus();
         }
         function removeCustomMenu(i) {
+            if (!isAdminActive()) return;
             const menus = JSON.parse(localStorage.getItem('sdn5_custom_menus') || '[]');
             menus.splice(i, 1);
             localStorage.setItem('sdn5_custom_menus', JSON.stringify(menus));
@@ -1927,6 +2551,7 @@
             if (lbl) lbl.textContent = u.replace(/^https?:\/\//, '');
         }
         function configureEraporUrl() {
+            if (!isAdminActive()) return alert('Hanya Admin yang dapat mengubah link e-Rapor.');
             const cur = localStorage.getItem('sdn5_erapor_url') || 'http://localhost:8535/login';
             const next = prompt('Masukkan alamat login e-Rapor (contoh: http://localhost:8535/login atau IP server lokal sekolah):', cur);
             if (next && next.trim()) { localStorage.setItem('sdn5_erapor_url', next.trim()); applyEraporUrl(); }
@@ -1963,7 +2588,7 @@
             '2026-12-25': 'crimson', '2027-1-1': 'crimson', '2027-1-4': 'blue', '2027-3-1': 'blue',
             '2027-5-10': 'blue', '2027-6-2': 'blue', '2027-6-25': 'blue'
         };
-        let calYear = 2026, calMonth = 11; // 0-indexed: 11 = Desember 2026
+        let calYear = 2026, calMonth = 11;
         function switchKalenderSem(sem, btn) {
             document.querySelectorAll('.kal-btn').forEach(b => b.className = 'kal-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition');
             if (btn) btn.className = 'kal-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-navy-900 text-amber-400 transition';
@@ -2003,7 +2628,7 @@
             for (let d = 1; d <= daysInMonth; d++) {
                 const key = `${calYear}-${calMonth + 1}-${d}`;
                 const dow = (firstDay + d - 1) % 7;
-                const isToday = (calYear === 2026 && calMonth === 11 && d === 6);
+                const isToday = (calYear === 2026 && calMonth === 11 && d === 7);
                 const hl = CAL_HIGHLIGHTS[key];
                 let cls = 'py-1.5 rounded-lg font-semibold ';
                 if (isToday) cls += 'bg-amber-400 text-navy-950 font-extrabold ring-2 ring-navy-900';
@@ -2023,6 +2648,7 @@
             updateDriveUI();
             renderLmsUserBar();
             renderGuru();
+            populatePtkSelect();
             try {
                 await openDB();
                 allUploads = await dbAll('uploads');
@@ -2034,7 +2660,9 @@
             renderInfoHub();
             renderKegiatan();
             renderPerpus();
+            renderKaryaUploads();
             selectClass('6B');
+            syncPtkDriveLinksUI();
             lucide.createIcons();
         })();
     </script>
