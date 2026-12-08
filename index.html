@@ -131,6 +131,105 @@
         .stat-card:hover {
             transform: translateY(-2px);
         }
+
+        /* ==================== MODE GELAP & TERANG (SEKALI KLIK) ==================== */
+        html.dark-mode body {
+            background-color: #060c1a !important;
+            color: #e2e8f0 !important;
+        }
+        html.dark-mode .glass-nav {
+            background: rgba(11, 21, 44, 0.96) !important;
+            border-color: #1e293b !important;
+        }
+        html.dark-mode #desktop-nav a:not(.text-crimson-600):not(.text-blue-700) {
+            color: #e2e8f0 !important;
+        }
+        html.dark-mode #desktop-nav a.text-blue-700 {
+            color: #60a5fa !important;
+        }
+        html.dark-mode header a.font-serif {
+            color: #fbbf24 !important;
+        }
+        html.dark-mode #mobile-menu {
+            background-color: #0b152c !important;
+            border-color: #1e293b !important;
+            color: #e2e8f0 !important;
+        }
+        html.dark-mode .bg-white {
+            background-color: #0b152c !important;
+            color: #e2e8f0 !important;
+        }
+        html.dark-mode .bg-white\/95 {
+            background-color: rgba(11, 21, 44, 0.95) !important;
+        }
+        html.dark-mode .bg-slate-50 {
+            background-color: #0f172a !important;
+            color: #e2e8f0 !important;
+        }
+        html.dark-mode .bg-slate-100 {
+            background-color: #111c36 !important;
+            color: #e2e8f0 !important;
+        }
+        html.dark-mode .from-slate-100 {
+            --tw-gradient-from: #0b152c !important;
+        }
+        html.dark-mode .via-white {
+            --tw-gradient-via: #091124 !important;
+        }
+        html.dark-mode .to-white, html.dark-mode .to-slate-50 {
+            --tw-gradient-to: #060c1a !important;
+        }
+        html.dark-mode .border-slate-200,
+        html.dark-mode .border-slate-200\/90,
+        html.dark-mode .border-slate-200\/80,
+        html.dark-mode .border-slate-100,
+        html.dark-mode .border-slate-300,
+        html.dark-mode .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+            border-color: #1e293b !important;
+        }
+        html.dark-mode .text-navy-950,
+        html.dark-mode .text-navy-900,
+        html.dark-mode .text-slate-900,
+        html.dark-mode .text-slate-800 {
+            color: #f8fafc !important;
+        }
+        html.dark-mode .text-slate-700,
+        html.dark-mode .text-slate-600 {
+            color: #cbd5e1 !important;
+        }
+        html.dark-mode .text-slate-500 {
+            color: #94a3b8 !important;
+        }
+        html.dark-mode .bg-amber-50,
+        html.dark-mode .bg-amber-50\/60 {
+            background-color: rgba(245, 158, 11, 0.14) !important;
+            border-color: rgba(251, 191, 36, 0.35) !important;
+        }
+        html.dark-mode .bg-blue-50,
+        html.dark-mode .bg-blue-50\/70 {
+            background-color: rgba(59, 130, 246, 0.15) !important;
+            border-color: rgba(96, 165, 250, 0.35) !important;
+        }
+        html.dark-mode .bg-red-50 {
+            background-color: rgba(220, 38, 38, 0.18) !important;
+        }
+        html.dark-mode input,
+        html.dark-mode textarea,
+        html.dark-mode select {
+            background-color: #060c1a !important;
+            color: #f8fafc !important;
+            border-color: #334155 !important;
+        }
+        html.dark-mode .bunga-btn.bg-white,
+        html.dark-mode .info-tab-btn.bg-white,
+        html.dark-mode .kal-btn.bg-white,
+        html.dark-mode .keg-filter.bg-white,
+        html.dark-mode .guru-filter.bg-white {
+            background-color: #112244 !important;
+            color: #e2e8f0 !important;
+            border-color: #334155 !important;
+        }
+
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-400 selection:text-navy-950">
@@ -161,12 +260,12 @@
             </div>
             <!-- Tautan Cepat Dapodik, e-Rapor & Mode Admin -->
             <div class="hidden md:flex items-center gap-2 shrink-0">
-                <a href="https://dapo.kemdikbud.go.id/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md bg-blue-600/25 hover:bg-blue-600 border border-blue-400/40 text-blue-200 hover:text-white font-bold transition flex items-center gap-1">
+                <a href="https://sekolah.data.kemendikdasmen.go.id/profil-sekolah/F03F0E12-2CF5-E011-A950-D932D13F3F8D" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md bg-blue-600/25 hover:bg-blue-600 border border-blue-400/40 text-blue-200 hover:text-white font-bold transition flex items-center gap-1">
                     <i data-lucide="database" class="w-3 h-3"></i> Dapodik
                 </a>
-                <a id="erapor-top-link" href="http://localhost:8535/login" target="_blank" rel="noopener noreferrer" title="Akses e-Rapor Lokal Sekolah (localhost:8535)" class="px-2.5 py-1 rounded-md bg-emerald-600/25 hover:bg-emerald-600 border border-emerald-400/40 text-emerald-200 hover:text-white font-bold transition flex items-center gap-1">
+                <button id="erapor-top-link" type="button" onclick="openEraporModal()" title="Informasi & Status Server e-Rapor SDN 5 Nagrikaler" class="px-2.5 py-1 rounded-md bg-emerald-600/25 hover:bg-emerald-600 border border-emerald-400/40 text-emerald-200 hover:text-white font-bold transition flex items-center gap-1 cursor-pointer">
                     <i data-lucide="file-spreadsheet" class="w-3 h-3"></i> e-Rapor
-                </a>
+                </button>
                 <button onclick="openAdminModal()" class="px-2.5 py-1 rounded-md bg-amber-500/20 hover:bg-amber-400 border border-amber-400/40 text-amber-300 hover:text-navy-950 font-bold transition flex items-center gap-1">
                     <i data-lucide="shield" class="w-3 h-3"></i> Admin
                 </button>
@@ -245,6 +344,10 @@
 
                 <!-- Tombol Pencarian Global, Login Pengguna (Guru/Ortu/Siswa), SPMB & Mobile Toggle -->
                 <div class="flex items-center gap-2">
+                    <button id="theme-toggle-btn" onclick="toggleDarkMode()" title="Ganti Mode Gelap / Terang" aria-label="Ganti Mode Gelap atau Terang" class="px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition border border-slate-200">
+                        <i id="theme-toggle-icon" data-lucide="moon" class="w-3.5 h-3.5 text-amber-500"></i>
+                        <span id="theme-toggle-label" class="hidden md:inline">Gelap</span>
+                    </button>
                     <button onclick="openModal('modal-search')" title="Cari konten website" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition">
                         <i data-lucide="search" class="w-3.5 h-3.5 text-crimson-600"></i> <span class="hidden sm:inline">Cari</span>
                     </button>
@@ -273,8 +376,8 @@
                 <a href="#kegiatan" onclick="closeMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-amber-50">Literasi, Pramuka, English</a>
                 <a href="#perpustakaan" onclick="closeMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-amber-50">Perpustakaan Digital</a>
                 <a href="#direktori" onclick="closeMobileMenu()" class="px-3 py-2 rounded-lg hover:bg-amber-50">Direktori 22 PTK</a>
-                <a href="https://dapo.kemdikbud.go.id/" target="_blank" class="px-3 py-2 rounded-lg bg-blue-50 text-blue-800">Portal Dapodik ↗</a>
-                <a id="erapor-mobile-link" href="http://localhost:8535/login" target="_blank" class="px-3 py-2 rounded-lg bg-emerald-50 text-emerald-800">e-Rapor Lokal ↗</a>
+                <a href="https://sekolah.data.kemendikdasmen.go.id/profil-sekolah/F03F0E12-2CF5-E011-A950-D932D13F3F8D" target="_blank" class="px-3 py-2 rounded-lg bg-blue-50 text-blue-800">Portal Dapodik ↗</a>
+                <button id="erapor-mobile-link" type="button" onclick="closeMobileMenu(); openEraporModal();" class="px-3 py-2 rounded-lg bg-emerald-50 text-emerald-800 text-left font-bold">e-Rapor Sekolah ℹ️</button>
             </div>
             <div id="custom-mobile-links" class="pt-1 border-t border-slate-100"></div>
             <div class="grid grid-cols-2 gap-2 mt-2">
@@ -529,10 +632,7 @@
                     <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-navy-950 mt-0.5">5 Bunga Pendidikan Karakter SDN 5 Nagrikaler</h2>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <a href="#" onclick="openActivePtkDrive(event)" class="ptk-drive-link px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-xs flex items-center gap-1.5 transition">
-                        <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> <span>Drive PTK</span>
-                    </a>
-                    <button type="button" onclick="openDriveConfig()" class="drive-status-badge px-3 py-2 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+                    <button type="button" onclick="openDriveConfig()" class="drive-status-badge admin-only-drive hidden px-3 py-2 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs items-center gap-1.5 cursor-pointer">
                         <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i> <span class="drive-status-text">Hubungkan Google Drive</span>
                     </button>
                     <button type="button" onclick="openUniversalUpload('bunga-' + activeBunga, 'foto')" class="px-4 py-2 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs shadow flex items-center gap-1.5 cursor-pointer">
@@ -571,9 +671,6 @@
                 <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-navy-950 mt-0.5">Berita Harian, Kinerja Guru, Kepsek & Dana BOS</h2>
             </div>
             <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
-                <a href="#" onclick="openActivePtkDrive(event)" class="ptk-drive-link px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-xs flex items-center gap-1.5 transition">
-                    <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> <span>Drive PTK</span>
-                </a>
                 <button type="button" onclick="openUniversalUpload(activeInfoTab, 'berita')" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-400 font-extrabold text-xs shadow flex items-center gap-1.5 cursor-pointer">
                     <i data-lucide="upload-cloud" class="w-4 h-4"></i> + Upload Dokumen / Berita PTK
                 </button>
@@ -598,9 +695,6 @@
                     <p class="text-xs text-emerald-200 mt-1">Rekening Resmi: <strong>Bank BJB Cab. Purwakarta — No. 0120236288100 a.n. SDN 5 Nagrikaler</strong> (Tidak Memungut Iuran)</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    <a href="#" onclick="openActivePtkDrive(event)" class="ptk-drive-link px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-emerald-200 border border-emerald-600 font-bold text-xs flex items-center gap-1.5 transition">
-                        <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> <span>Drive PTK</span>
-                    </a>
                     <button type="button" onclick="openUniversalUpload('dana-bos', 'buku')" class="px-4 py-2 rounded-xl bg-amber-400 text-navy-950 font-extrabold text-xs shrink-0 cursor-pointer">+ Upload Dokumen RKAS / BOS (PTK)</button>
                 </div>
             </div>
@@ -693,9 +787,6 @@
                                 <p id="lms-class-meta" class="text-[11px] text-slate-400 mt-0.5">Shift 2 (Siang) • 12.00–17.00 WIB</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <a href="#" onclick="openActivePtkDrive(event)" class="ptk-drive-link px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-sky-300 border border-slate-700 font-bold text-xs flex items-center gap-1.5 transition">
-                                    <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> <span>Drive PTK</span>
-                                </a>
                                 <button type="button" onclick="openLmsMaterialModal()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs flex items-center gap-1.5 transition cursor-pointer">
                                     <i data-lucide="file-plus" class="w-3.5 h-3.5"></i> Guru: Tambah Info/Tugas Teks
                                 </button>
@@ -733,9 +824,6 @@
                     <p class="text-xs sm:text-sm text-slate-600 mt-1">Klik sampul buku atau foto dokumentasi untuk memperbesar tampilan dan membaca sinopsis lengkap.</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <a href="#" onclick="openActivePtkDrive(event)" class="ptk-drive-link px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-xs flex items-center gap-1.5 transition">
-                        <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> <span>Drive PTK</span>
-                    </a>
                     <button type="button" onclick="openUniversalUpload('karya-literasi', 'buku')" class="shine-btn px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs shadow-sm flex items-center gap-1.5 transition cursor-pointer">
                         <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> + Upload Dokumen / Karya (PTK)
                     </button>
@@ -748,7 +836,7 @@
                 </div>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div id="karya-books-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Buku 1: Katumbiri di Balik Kaca Mata -->
                 <article class="group card-hover bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
                     <div>
@@ -829,6 +917,11 @@
                     </div>
                 </article>
             </div>
+            <div id="karya-main-seemore" class="mt-5 text-center">
+                <button type="button" onclick="toggleKaryaBooksSeeMore(this)" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-400 font-bold text-xs transition inline-flex items-center gap-1.5 cursor-pointer">
+                    <span>See Less — Ringkas Galeri Buku (Tampilkan 2 Utama)</span> <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
 
             <!-- Dokumen & Karya Tambahan yang Diunggah PTK -->
             <div id="karya-uploads-wrap" class="mt-8 hidden">
@@ -852,9 +945,6 @@
                 <p class="text-xs text-slate-600 mt-1">Dokumentasi program kegiatan Literasi, Pramuka, dan English Club SDN 5 Nagrikaler.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto">
-                <a href="#" onclick="openActivePtkDrive(event)" class="ptk-drive-link px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-xs flex items-center gap-1.5 transition">
-                    <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> <span>Drive PTK</span>
-                </a>
                 <button type="button" onclick="openUniversalUpload('ekskul-' + (kegiatanFilter === 'all' ? 'literasi' : kegiatanFilter), 'foto')" class="px-4 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs shadow flex items-center gap-2 cursor-pointer">
                     <i data-lucide="upload-cloud" class="w-4 h-4"></i> + Upload Dokumen / Foto Kegiatan (PTK)
                 </button>
@@ -885,9 +975,6 @@
                     <p class="text-xs text-slate-300 mt-1"><em>"Dilihat Gratis, Dibaca Tambah Ilmu"</em> — Katalog referensi bacaan & literasi SDN 5 Nagrikaler.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto">
-                    <a href="#" onclick="openActivePtkDrive(event)" class="ptk-drive-link px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-sky-300 border border-slate-700 font-bold text-xs flex items-center gap-1.5 transition">
-                        <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> <span>Drive PTK</span>
-                    </a>
                     <button type="button" onclick="openUniversalUpload('perpustakaan', 'buku')" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs shadow flex items-center gap-1.5 cursor-pointer">
                         <i data-lucide="upload-cloud" class="w-4 h-4"></i> + Upload Buku / Dokumen (PTK)
                     </button>
@@ -946,12 +1033,12 @@
             <div class="lg:col-span-5 bg-navy-950 text-white rounded-3xl p-6 shadow-xl space-y-4">
                 <h3 class="font-serif text-xl font-extrabold">Tautan Sistem & Layanan Informasi</h3>
                 <div class="grid grid-cols-2 gap-2.5 text-xs">
-                    <a href="https://dapo.kemdikbud.go.id/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-blue-900/60 hover:bg-blue-800 border border-blue-500/40 font-bold flex items-center gap-2 transition"><i data-lucide="database" class="w-4 h-4 text-blue-300"></i> Dapodik Pusat</a>
+                    <a href="https://sekolah.data.kemendikdasmen.go.id/profil-sekolah/F03F0E12-2CF5-E011-A950-D932D13F3F8D" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-blue-900/60 hover:bg-blue-800 border border-blue-500/40 font-bold flex items-center gap-2 transition"><i data-lucide="database" class="w-4 h-4 text-blue-300"></i> Dapodik Pusat</a>
                     <a href="https://sp.datadik.kemdikbud.go.id/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-indigo-900/60 hover:bg-indigo-800 border border-indigo-500/40 font-bold flex items-center gap-2 transition"><i data-lucide="server" class="w-4 h-4 text-indigo-300"></i> SP Datadik</a>
-                    <a id="erapor-card-link" href="http://localhost:8535/login" target="_blank" rel="noopener noreferrer" class="col-span-2 p-3 rounded-xl bg-emerald-900/60 hover:bg-emerald-800 border border-emerald-500/40 font-bold flex items-center justify-between transition">
-                        <span class="flex items-center gap-2"><i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-300"></i> Login e-Rapor SDN 5 Nagrikaler</span>
-                        <span id="erapor-url-label" class="text-[10px] text-emerald-300 font-mono">localhost:8535/login</span>
-                    </a>
+                    <button id="erapor-card-link" type="button" onclick="openEraporModal()" class="col-span-2 p-3 rounded-xl bg-emerald-900/60 hover:bg-emerald-800 border border-emerald-500/40 font-bold flex items-center justify-between transition text-left cursor-pointer">
+                        <span class="flex items-center gap-2"><i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-300"></i> Portal Pengantar e-Rapor SDN 5 Nagrikaler</span>
+                        <span id="erapor-url-label" class="text-[10px] px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-semibold">Status Server & Panduan</span>
+                    </button>
                 </div>
                 <form onsubmit="handleContact(event)" class="space-y-2.5 pt-3 border-t border-slate-800 text-xs">
                     <input type="text" required placeholder="Nama Lengkap" class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-slate-700 text-white">
@@ -1060,20 +1147,10 @@
                     <input type="file" id="uu-files" multiple accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.epub,video/*" class="w-full text-xs border border-dashed border-slate-300 rounded-xl p-2">
                 </div>
                 <input type="url" id="uu-url" placeholder="Atau tempel tautan Google Drive / YouTube (Opsional)" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                <div class="space-y-2 text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                <div id="uu-admin-drive-box" class="hidden space-y-2 text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-200">
                     <div class="flex items-center justify-between gap-2">
                         <span class="drive-status-text font-semibold text-slate-600">Mode Lokal / Google Drive</span>
                         <button type="button" onclick="openDriveConfig()" class="text-blue-700 font-bold hover:underline cursor-pointer">Atur Google Drive</button>
-                    </div>
-                    <div id="uu-ptk-drive-bar" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
-                        <div>
-                            <span class="text-slate-700 block">Folder Drive PTK: <strong id="uu-ptk-drive-label" class="text-blue-800">Folder Pribadi PTK</strong></span>
-                            <span class="text-[10px] text-emerald-700 font-semibold">Akun Pusat: sdn5nagrikalerweb@gmail.com</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <a id="uu-ptk-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold transition">Buka Drive PTK ↗</a>
-                            <button type="button" onclick="editCurrentPtkDriveUrl()" class="text-amber-700 font-bold hover:underline cursor-pointer">Atur Link Drive PTK</button>
-                        </div>
                     </div>
                 </div>
                 <button type="submit" id="uu-submit-btn" class="w-full py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-extrabold">Unggah & Simpan ke Ruang Tujuan</button>
@@ -1256,17 +1333,134 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL ADMIN LOGIN & TAMBAH MENU ==================== -->
-    <div id="modal-admin-login" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-3 text-xs">
-            <div class="flex justify-between items-center border-b pb-2">
-                <h3 class="font-extrabold text-base text-navy-950">Login Mode Admin</h3>
-                <button onclick="closeModal('modal-admin-login')"><i data-lucide="x" class="w-5 h-5"></i></button>
+    <!-- ==================== MODAL PENGANTAR & STATUS SERVER E-RAPOR ==================== -->
+    <div id="modal-erapor-info" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 text-xs my-auto border border-slate-200">
+            <div class="flex justify-between items-start border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-600/15 text-emerald-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Layanan Penilaian Akademik</span>
+                        <h3 class="font-serif text-lg font-extrabold text-navy-950">Pengantar e-Rapor SDN 5 Nagrikaler</h3>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-erapor-info')" class="p-1 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <p class="text-slate-600">Khusus Admin Resmi SDN 5 Nagrikaler yang ditunjuk. Masukkan ID Admin & PIN Otorisasi untuk mengedit konten website, menambah/mengedit data PTK, dan mengelola menu.</p>
-            <input type="text" id="admin-user-input" placeholder="ID Admin Resmi (Contoh: admin.sdn5)" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-            <input type="password" id="admin-pin-input" placeholder="Masukkan PIN Keamanan Admin" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-            <button onclick="verifyAdminPin()" class="w-full py-2.5 rounded-xl bg-navy-900 text-amber-400 font-extrabold">Verifikasi & Aktifkan Mode Admin</button>
+
+            <!-- Status Server & Jadwal Layanan -->
+            <div class="grid sm:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 space-y-1">
+                    <span class="text-[10px] font-extrabold uppercase text-amber-800 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span> Status Server e-Rapor
+                    </span>
+                    <p id="erapor-server-status-text" class="font-extrabold text-navy-950 text-xs">Server Lokal Sekolah (Menunggu Tunnel / Subdomain)</p>
+                    <p class="text-[11px] text-slate-600">Akses publik daring sedang disiapkan melalui tunnel/subdomain resmi sekolah agar aman diakses dari luar jaringan sekolah.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 space-y-1">
+                    <span class="text-[10px] font-extrabold uppercase text-blue-800 flex items-center gap-1.5">
+                        <i data-lucide="clock" class="w-3.5 h-3.5"></i> Jadwal Layanan Input Nilai
+                    </span>
+                    <p class="font-extrabold text-navy-950 text-xs">Senin – Sabtu • 07.00 – 17.00 WIB</p>
+                    <p class="text-[11px] text-slate-600">Sinkronisasi data kelas & nilai berlangsung menjelang ASTS, ASAS, dan pembagian rapor semester.</p>
+                </div>
+            </div>
+
+            <!-- Panduan Singkat Guru -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <h4 class="font-extrabold text-navy-950 flex items-center gap-1.5">
+                    <i data-lucide="book-open-check" class="w-4 h-4 text-crimson-600"></i> Panduan Singkat Pengisian e-Rapor untuk Guru
+                </h4>
+                <ol class="list-decimal pl-4 space-y-1 text-slate-700 leading-relaxed">
+                    <li>Pastikan data rombel, mata pelajaran, dan peserta didik telah ter-sinkron dengan <strong>Dapodik SDN 5 Nagrikaler</strong>.</li>
+                    <li>Siapkan Tujuan Pembelajaran (TP), nilai formatif, dan nilai sumatif (ASTS/ASAS) dalam format template resmi.</li>
+                    <li>Gunakan akun GTK masing-masing saat server tunnel/subdomain e-Rapor diaktifkan oleh Operator/Admin Sekolah.</li>
+                    <li>Lakukan pengecekan ulang deskripsi capaian kompetensi sebelum proses cetak rapor dan kirim nilai ke Dapodik.</li>
+                </ol>
+            </div>
+
+            <!-- Tombol Masuk (Belum Aktif sampai Tunnel/Subdomain Siap, atau Aktif jika Admin telah mengatur URL HTTPS) -->
+            <div class="pt-1 space-y-2">
+                <div id="erapor-action-wrap">
+                    <button type="button" disabled class="w-full py-3 rounded-xl bg-slate-200 text-slate-500 font-extrabold flex items-center justify-center gap-2 cursor-not-allowed border border-slate-300">
+                        <i data-lucide="lock" class="w-4 h-4"></i> Masuk ke Aplikasi e-Rapor (Belum Aktif — Menunggu Tunnel / Subdomain Siap)
+                    </button>
+                </div>
+                <p class="text-[10px] text-center text-slate-500">Hubungi Operator Sekolah (Ghea Putri Amalia P., S.Stat.) atau Admin Website apabila memerlukan akses jaringan lokal sekolah.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL ADMIN LOGIN (2 LANGKAH + GOOGLE AUTHENTICATOR) ==================== -->
+    <div id="modal-admin-login" class="fixed inset-0 z-50 hidden bg-navy-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-3.5 text-xs my-auto border border-slate-200">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
+                    <div>
+                        <h3 class="font-extrabold text-base text-navy-950">Keamanan Admin 2 Langkah</h3>
+                        <p class="text-[10px] text-slate-500">Otorisasi Kredensial + Google Authenticator (2FA)</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('modal-admin-login')" class="p-1 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <!-- Indikator Langkah -->
+            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl font-bold text-[11px]">
+                <div id="admin-step1-pill" class="py-1.5 px-2.5 rounded-lg bg-navy-900 text-amber-400 text-center">Langkah 1: ID & PIN Admin</div>
+                <div id="admin-step2-pill" class="py-1.5 px-2.5 rounded-lg text-slate-500 text-center">Langkah 2: Kode 2FA (6 Digit)</div>
+            </div>
+
+            <!-- LANGKAH 1: KREDENSIAL ADMIN -->
+            <div id="admin-login-step1" class="space-y-3">
+                <p class="text-slate-600 leading-relaxed">Khusus Admin Resmi SDN 5 Nagrikaler yang ditunjuk. Masukkan <strong>ID Admin</strong> dan <strong>PIN Otorisasi</strong> untuk melanjutkan ke verifikasi Google Authenticator.</p>
+                <div>
+                    <label class="font-bold text-slate-700 block mb-1">ID Admin Resmi</label>
+                    <input type="text" id="admin-user-input" autocomplete="off" placeholder="Contoh: admin.sdn5" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                </div>
+                <div>
+                    <label class="font-bold text-slate-700 block mb-1">PIN Keamanan Admin</label>
+                    <input type="password" id="admin-pin-input" placeholder="Masukkan PIN Keamanan Admin" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                </div>
+                <button type="button" onclick="verifyAdminStep1()" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-400 font-extrabold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <span>Lanjut ke Verifikasi Google Authenticator</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- LANGKAH 2: GOOGLE AUTHENTICATOR TOTP -->
+            <div id="admin-login-step2" class="hidden space-y-3">
+                <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-1">
+                    <p class="font-extrabold flex items-center gap-1.5"><i data-lucide="smartphone" class="w-4 h-4 text-emerald-700"></i> Verifikasi Google Authenticator Aktif</p>
+                    <p class="text-[11px]">Buka aplikasi <strong>Google Authenticator</strong> di ponsel Admin, lalu masukkan <strong>6 digit kode OTP</strong> yang sedang berjalan (berganti tiap 30 detik).</p>
+                </div>
+
+                <!-- Setup Key (Jika perangkat belum menautkan Authenticator) -->
+                <details class="border border-slate-200 rounded-xl p-2.5 bg-slate-50">
+                    <summary class="font-bold text-navy-900 cursor-pointer text-[11px]">Belum menautkan Google Authenticator? Lihat Kunci Setup (Setup Key)</summary>
+                    <div class="mt-2 space-y-1.5 text-[11px] text-slate-600">
+                        <p>1. Buka aplikasi <strong>Google Authenticator</strong> → pilih <strong>+</strong> → <strong>Masukkan kunci penyiapan (Enter a setup key)</strong>.</p>
+                        <p>2. Nama Akun: <strong class="text-navy-950">SDN5Nagrikaler-Admin</strong> | Jenis Kunci: <strong>Berdasarkan waktu (Time-based)</strong>.</p>
+                        <div class="flex items-center justify-between gap-2 bg-navy-950 text-amber-300 px-3 py-2 rounded-lg font-mono text-xs">
+                            <span id="totp-secret-display">JBSWY3DPEHPK3PXP</span>
+                            <button type="button" onclick="copyTotpSecret()" class="px-2 py-0.5 rounded bg-amber-400 text-navy-950 font-sans font-extrabold text-[10px] cursor-pointer">Salin Kunci</button>
+                        </div>
+                    </div>
+                </details>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="font-bold text-slate-700">Kode 6 Digit Google Authenticator</label>
+                        <span id="totp-countdown" class="text-[10px] font-bold text-crimson-600">Sisa waktu: 30d</span>
+                    </div>
+                    <input type="text" id="admin-totp-input" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="000000" class="w-full px-3 py-2.5 rounded-xl border-2 border-navy-900 text-center font-mono text-lg font-extrabold tracking-[0.35em]">
+                </div>
+
+                <div class="flex gap-2">
+                    <button type="button" onclick="resetAdminLoginSteps()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">Kembali</button>
+                    <button type="button" onclick="verifyAdminTotpStep2()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold transition cursor-pointer">Verifikasi 2FA & Masuk Admin</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1594,6 +1788,10 @@ function doPost(e) {
         function getScriptUrl() { return (localStorage.getItem('sdn5_gas_url') || '').trim(); }
         function isDriveConnected() { return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(getScriptUrl()); }
         function openDriveConfig() {
+            if (!isAdminActive()) {
+                alert('Akses Terbatas: Pengaturan dan akses Drive Aktif (sdn5nagrikalerweb@gmail.com) hanya dapat dilihat dan diakses saat Mode Admin aktif.');
+                return openAdminModal();
+            }
             document.getElementById('dc-url').value = getScriptUrl();
             openModal('modal-drive-config');
             if (window.lucide) lucide.createIcons();
@@ -1615,9 +1813,23 @@ function doPost(e) {
         }
         function updateDriveUI() {
             const on = isDriveConnected();
+            const adminOn = isAdminActive();
             document.querySelectorAll('.drive-status-text').forEach(el => {
                 el.textContent = on ? `Drive Aktif (${SCHOOL_DRIVE_EMAIL})` : `Hubungkan Drive (${SCHOOL_DRIVE_EMAIL})`;
             });
+            document.querySelectorAll('.admin-only-drive').forEach(el => {
+                if (adminOn) {
+                    el.classList.remove('hidden');
+                    el.classList.add('flex');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+            const uuDriveBox = document.getElementById('uu-admin-drive-box');
+            if (uuDriveBox) {
+                uuDriveBox.classList.toggle('hidden', !adminOn);
+            }
         }
         function fileToBase64(file) {
             return new Promise((resolve, reject) => {
@@ -1743,11 +1955,11 @@ function doPost(e) {
                 return;
             }
             const expanded = !!bungaExpanded[activeBunga];
-            const visible = expanded ? list : list.slice(0, 4);
+            const visible = expanded ? list : list.slice(0, 2);
             grid.innerHTML = visible.map(renderUploadCard).join('');
-            if (list.length > 4) {
+            if (list.length > 2) {
                 seeMoreWrap.classList.remove('hidden');
-                seeMoreWrap.innerHTML = `<button onclick="bungaExpanded['${activeBunga}']=!bungaExpanded['${activeBunga}']; renderBunga();" class="px-4 py-2 rounded-xl bg-navy-900 text-amber-400 font-bold text-xs">${expanded ? 'See Less' : `See More (+${list.length - 4} Dokumen Lainnya)`}</button>`;
+                seeMoreWrap.innerHTML = `<button onclick="bungaExpanded['${activeBunga}']=!bungaExpanded['${activeBunga}']; renderBunga();" class="px-4 py-2 rounded-xl bg-navy-900 text-amber-400 font-bold text-xs">${expanded ? 'See Less' : `See More (+${list.length - 2} Dokumen Lainnya)`}</button>`;
             } else seeMoreWrap.classList.add('hidden');
             lucide.createIcons();
         }
@@ -1773,12 +1985,12 @@ function doPost(e) {
         function renderInfoHub() {
             const list = [...allUploads.filter(x => x.room === activeInfoTab).reverse(), ...DEFAULT_INFO_ITEMS.filter(x => x.room === activeInfoTab)];
             const expanded = !!infoExpanded[activeInfoTab];
-            const visible = expanded ? list : list.slice(0, 3);
+            const visible = expanded ? list : list.slice(0, 2);
             document.getElementById('info-hub-grid').innerHTML = visible.map(renderUploadCard).join('');
             const sm = document.getElementById('info-hub-seemore');
-            if (list.length > 3) {
+            if (list.length > 2) {
                 sm.classList.remove('hidden');
-                sm.innerHTML = `<button onclick="infoExpanded['${activeInfoTab}']=!infoExpanded['${activeInfoTab}']; renderInfoHub();" class="px-5 py-2 rounded-xl bg-navy-900 text-amber-400 font-bold text-xs">${expanded ? 'See Less' : `See More (+${list.length - 3} Lainnya)`}</button>`;
+                sm.innerHTML = `<button onclick="infoExpanded['${activeInfoTab}']=!infoExpanded['${activeInfoTab}']; renderInfoHub();" class="px-5 py-2 rounded-xl bg-navy-900 text-amber-400 font-bold text-xs">${expanded ? 'See Less' : `See More (+${list.length - 2} Lainnya)`}</button>`;
             } else sm.classList.add('hidden');
             lucide.createIcons();
         }
@@ -2705,34 +2917,218 @@ function doPost(e) {
             ).join('') : '<p class="py-4 text-center text-slate-400">Tidak ditemukan hasil untuk kata kunci tersebut.</p>';
         }
 
-        // ==================== 13. KEAMANAN MODE ADMIN (HANYA ADMIN YANG DITUNJUK) ====================
+        // ==================== 13. MODE GELAP/TERANG, E-RAPOR MODAL & KEAMANAN ADMIN 2FA (GOOGLE AUTHENTICATOR) ====================
+        function applyDarkModeState(isDark) {
+            document.documentElement.classList.toggle('dark-mode', isDark);
+            const lbl = document.getElementById('theme-toggle-label');
+            const icon = document.getElementById('theme-toggle-icon');
+            const btn = document.getElementById('theme-toggle-btn');
+            if (lbl) lbl.textContent = isDark ? 'Terang' : 'Gelap';
+            if (icon) icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            if (btn) {
+                btn.className = isDark
+                    ? 'px-2.5 py-2 rounded-lg bg-navy-800 hover:bg-navy-700 text-amber-300 font-bold text-xs flex items-center gap-1.5 transition border border-slate-700'
+                    : 'px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition border border-slate-200';
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+        function toggleDarkMode() {
+            const next = !document.documentElement.classList.contains('dark-mode');
+            localStorage.setItem('sdn5_dark_mode', next ? '1' : '0');
+            applyDarkModeState(next);
+        }
+
+        // Pengantar & Status Server e-Rapor
+        function openEraporModal() {
+            const customTunnelUrl = (localStorage.getItem('sdn5_erapor_tunnel_url') || '').trim();
+            const isPublicReady = /^https:\/\/.+/i.test(customTunnelUrl) && !customTunnelUrl.includes('localhost');
+            const statusText = document.getElementById('erapor-server-status-text');
+            const actionWrap = document.getElementById('erapor-action-wrap');
+            if (isPublicReady) {
+                if (statusText) statusText.textContent = 'Server Tunnel / Subdomain Aktif (Siap Diakses)';
+                if (actionWrap) {
+                    actionWrap.innerHTML = `<a href="${escapeHtml(customTunnelUrl)}" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold flex items-center justify-center gap-2 shadow transition">
+                        <i data-lucide="external-link" class="w-4 h-4"></i> Masuk ke Aplikasi e-Rapor SDN 5 Nagrikaler ↗
+                    </a>`;
+                }
+            } else {
+                if (statusText) statusText.textContent = 'Server Lokal Sekolah (Menunggu Tunnel / Subdomain)';
+                if (actionWrap) {
+                    actionWrap.innerHTML = `<button type="button" disabled class="w-full py-3 rounded-xl bg-slate-200 text-slate-500 font-extrabold flex items-center justify-center gap-2 cursor-not-allowed border border-slate-300">
+                        <i data-lucide="lock" class="w-4 h-4"></i> Masuk ke Aplikasi e-Rapor (Belum Aktif — Menunggu Tunnel / Subdomain Siap)
+                    </button>`;
+                }
+            }
+            openModal('modal-erapor-info');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // Karya Buku See More / See Less (Default ringkas 2 buku utama, See More tampilkan ke-4 buku)
+        let karyaBooksExpanded = false;
+        function applyKaryaBooksCollapse() {
+            const grid = document.getElementById('karya-books-grid');
+            const wrap = document.getElementById('karya-main-seemore');
+            if (!grid || !wrap) return;
+            const cards = Array.from(grid.children);
+            cards.forEach((c, idx) => {
+                c.classList.toggle('hidden', !karyaBooksExpanded && idx >= 2);
+            });
+            wrap.innerHTML = `<button type="button" onclick="toggleKaryaBooksSeeMore()" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-400 font-bold text-xs transition inline-flex items-center gap-1.5 cursor-pointer">
+                <span>${karyaBooksExpanded ? 'See Less — Ringkas Galeri Buku' : `See More — Lihat Semua ${cards.length} Buku & Piagam MURI (+${cards.length - 2})`}</span>
+                <i data-lucide="${karyaBooksExpanded ? 'chevron-up' : 'chevron-down'}" class="w-3.5 h-3.5"></i>
+            </button>`;
+            if (window.lucide) lucide.createIcons();
+        }
+        function toggleKaryaBooksSeeMore() {
+            karyaBooksExpanded = !karyaBooksExpanded;
+            applyKaryaBooksCollapse();
+        }
+
+        // Keamanan Mode Admin 2 Langkah dengan Google Authenticator (RFC 6238 TOTP SHA-1)
         const DESIGNATED_ADMINS = ['admin.sdn5', 'nurhayati', 'junaedi'];
+        const ADMIN_TOTP_SECRET_DEFAULT = 'JBSWY3DPEHPK3PXP';
+        let pendingAdminId = '';
+        let adminFailedAttempts = 0;
+        let adminLockUntil = 0;
+        let totpTimerInterval = null;
+
+        function getAdminTotpSecret() {
+            return (localStorage.getItem('sdn5_admin_totp_secret') || ADMIN_TOTP_SECRET_DEFAULT).replace(/\s+/g, '').toUpperCase();
+        }
+        function base32ToBytes(base32) {
+            const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+            let bits = '';
+            const clean = base32.replace(/=+$/, '').toUpperCase();
+            for (let i = 0; i < clean.length; i++) {
+                const val = alphabet.indexOf(clean[i]);
+                if (val === -1) continue;
+                bits += val.toString(2).padStart(5, '0');
+            }
+            const bytes = new Uint8Array(Math.floor(bits.length / 8));
+            for (let i = 0; i < bytes.length; i++) {
+                bytes[i] = parseInt(bits.slice(i * 8, i * 8 + 8), 2);
+            }
+            return bytes;
+        }
+        async function generateTotpCode(secretBase32, counterOffset = 0) {
+            const keyBytes = base32ToBytes(secretBase32);
+            const epoch = Math.floor(Date.now() / 1000);
+            const counter = Math.floor(epoch / 30) + counterOffset;
+            const buf = new ArrayBuffer(8);
+            const view = new DataView(buf);
+            view.setUint32(0, Math.floor(counter / 0x100000000));
+            view.setUint32(4, counter >>> 0);
+            const cryptoKey = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+            const sig = new Uint8Array(await crypto.subtle.sign('HMAC', cryptoKey, buf));
+            const offset = sig[sig.length - 1] & 0x0f;
+            const binary = ((sig[offset] & 0x7f) << 24) |
+                           ((sig[offset + 1] & 0xff) << 16) |
+                           ((sig[offset + 2] & 0xff) << 8) |
+                           (sig[offset + 3] & 0xff);
+            return String(binary % 1000000).padStart(6, '0');
+        }
+        function startTotpCountdown() {
+            if (totpTimerInterval) clearInterval(totpTimerInterval);
+            const update = () => {
+                const rem = 30 - (Math.floor(Date.now() / 1000) % 30);
+                const el = document.getElementById('totp-countdown');
+                if (el) el.textContent = `Sisa waktu: ${rem}d`;
+            };
+            update();
+            totpTimerInterval = setInterval(update, 1000);
+        }
+        function copyTotpSecret() {
+            const sec = getAdminTotpSecret();
+            navigator.clipboard?.writeText(sec);
+            alert('Kunci Setup Google Authenticator berhasil disalin: ' + sec);
+        }
+        function resetAdminLoginSteps() {
+            pendingAdminId = '';
+            document.getElementById('admin-login-step1').classList.remove('hidden');
+            document.getElementById('admin-login-step2').classList.add('hidden');
+            document.getElementById('admin-step1-pill').className = 'py-1.5 px-2.5 rounded-lg bg-navy-900 text-amber-400 text-center';
+            document.getElementById('admin-step2-pill').className = 'py-1.5 px-2.5 rounded-lg text-slate-500 text-center';
+            document.getElementById('admin-totp-input').value = '';
+        }
         function isAdminActive() {
             return sessionStorage.getItem('sdn5_admin_verified') === '1' && document.body.classList.contains('admin-mode');
         }
         function openAdminModal() {
             if (isAdminActive()) return;
+            resetAdminLoginSteps();
+            document.getElementById('totp-secret-display').textContent = getAdminTotpSecret();
             openModal('modal-admin-login');
+            if (window.lucide) lucide.createIcons();
         }
-        function verifyAdminPin() {
+        function verifyAdminStep1() {
+            if (Date.now() < adminLockUntil) {
+                const waitSec = Math.ceil((adminLockUntil - Date.now()) / 1000);
+                return alert(`Terlalu banyak percobaan gagal. Silakan tunggu ${waitSec} detik sebelum mencoba kembali.`);
+            }
             const adminId = (document.getElementById('admin-user-input').value || '').trim().toLowerCase();
             const pin = (document.getElementById('admin-pin-input').value || '').trim();
             if (!DESIGNATED_ADMINS.includes(adminId) || pin !== '552026') {
-                return alert('Akses ditolak! Hanya Admin resmi yang ditunjuk dengan ID & PIN yang sah yang dapat mengedit website.');
+                adminFailedAttempts++;
+                if (adminFailedAttempts >= 3) {
+                    adminLockUntil = Date.now() + 60000;
+                    adminFailedAttempts = 0;
+                    return alert('Keamanan: 3 kali gagal login. Akses dikunci sementara selama 60 detik.');
+                }
+                return alert('Langkah 1 gagal! ID Admin atau PIN Otorisasi tidak sah.');
             }
+            pendingAdminId = adminId;
+            document.getElementById('admin-login-step1').classList.add('hidden');
+            document.getElementById('admin-login-step2').classList.remove('hidden');
+            document.getElementById('admin-step1-pill').className = 'py-1.5 px-2.5 rounded-lg bg-emerald-100 text-emerald-800 text-center';
+            document.getElementById('admin-step2-pill').className = 'py-1.5 px-2.5 rounded-lg bg-navy-900 text-amber-400 text-center';
+            startTotpCountdown();
+            document.getElementById('admin-totp-input').focus();
+            if (window.lucide) lucide.createIcons();
+        }
+        async function verifyAdminTotpStep2() {
+            if (!pendingAdminId) return resetAdminLoginSteps();
+            if (Date.now() < adminLockUntil) {
+                const waitSec = Math.ceil((adminLockUntil - Date.now()) / 1000);
+                return alert(`Akses terkunci sementara. Coba lagi dalam ${waitSec} detik.`);
+            }
+            const code = (document.getElementById('admin-totp-input').value || '').replace(/\s+/g, '');
+            if (!/^\d{6}$/.test(code)) {
+                return alert('Masukkan tepat 6 digit angka kode OTP dari Google Authenticator.');
+            }
+            const secret = getAdminTotpSecret();
+            // Toleransi ±1 window (30 detik) untuk selisih jam perangkat
+            const validCodes = await Promise.all([
+                generateTotpCode(secret, -1),
+                generateTotpCode(secret, 0),
+                generateTotpCode(secret, 1)
+            ]);
+            if (!validCodes.includes(code)) {
+                adminFailedAttempts++;
+                if (adminFailedAttempts >= 3) {
+                    adminLockUntil = Date.now() + 60000;
+                    adminFailedAttempts = 0;
+                    resetAdminLoginSteps();
+                    return alert('Verifikasi Google Authenticator gagal 3 kali. Akses Admin dikunci 60 detik.');
+                }
+                return alert('Kode 6 digit Google Authenticator salah atau kedaluwarsa. Periksa kembali aplikasi Google Authenticator Anda.');
+            }
+            adminFailedAttempts = 0;
+            if (totpTimerInterval) clearInterval(totpTimerInterval);
             sessionStorage.setItem('sdn5_admin_verified', '1');
             document.body.classList.add('admin-mode');
             document.getElementById('admin-toolbar').classList.remove('hidden');
             document.querySelectorAll('[data-editable]').forEach(el => el.setAttribute('contenteditable', 'true'));
+            updateDriveUI();
             closeModal('modal-admin-login');
             renderBunga(); renderInfoHub(); renderKegiatan(); renderPerpus();
-            alert('Verifikasi berhasil! Mode Admin aktif untuk: ' + adminId);
+            alert('Verifikasi 2 Langkah Google Authenticator berhasil! Mode Admin aktif untuk: ' + pendingAdminId);
         }
         function exitAdminMode() {
             sessionStorage.removeItem('sdn5_admin_verified');
             document.body.classList.remove('admin-mode');
             document.getElementById('admin-toolbar').classList.add('hidden');
             document.querySelectorAll('[data-editable]').forEach(el => el.removeAttribute('contenteditable'));
+            updateDriveUI();
             renderBunga(); renderInfoHub(); renderKegiatan(); renderPerpus();
         }
         function saveInlineEdits() {
@@ -2780,16 +3176,20 @@ function doPost(e) {
             renderCustomMenus();
         }
         function applyEraporUrl() {
-            const u = localStorage.getItem('sdn5_erapor_url') || 'http://localhost:8535/login';
-            ['erapor-top-link', 'erapor-mobile-link', 'erapor-card-link'].forEach(id => { const el = document.getElementById(id); if (el) el.href = u; });
+            const u = (localStorage.getItem('sdn5_erapor_tunnel_url') || '').trim();
+            const isReady = /^https:\/\/.+/i.test(u) && !u.includes('localhost');
             const lbl = document.getElementById('erapor-url-label');
-            if (lbl) lbl.textContent = u.replace(/^https?:\/\//, '');
+            if (lbl) lbl.textContent = isReady ? u.replace(/^https?:\/\//, '') : 'Status Server & Panduan';
         }
         function configureEraporUrl() {
-            if (!isAdminActive()) return alert('Hanya Admin yang dapat mengubah link e-Rapor.');
-            const cur = localStorage.getItem('sdn5_erapor_url') || 'http://localhost:8535/login';
-            const next = prompt('Masukkan alamat login e-Rapor (contoh: http://localhost:8535/login atau IP server lokal sekolah):', cur);
-            if (next && next.trim()) { localStorage.setItem('sdn5_erapor_url', next.trim()); applyEraporUrl(); }
+            if (!isAdminActive()) return alert('Hanya Admin yang dapat mengatur URL tunnel/subdomain e-Rapor.');
+            const cur = localStorage.getItem('sdn5_erapor_tunnel_url') || '';
+            const next = prompt('Masukkan URL Tunnel / Subdomain HTTPS e-Rapor jika sudah siap (kosongkan untuk menonaktifkan tombol masuk):', cur);
+            if (next !== null) {
+                localStorage.setItem('sdn5_erapor_tunnel_url', next.trim());
+                applyEraporUrl();
+                alert(next.trim() ? 'URL Tunnel/Subdomain e-Rapor disimpan!' : 'Tombol masuk e-Rapor dikembalikan ke status menunggu tunnel/subdomain.');
+            }
         }
         function handleContact(e) { e.preventDefault(); document.getElementById('contact-notif').classList.remove('hidden'); e.target.reset(); }
 
@@ -2877,6 +3277,8 @@ function doPost(e) {
 
         // ==================== 14. INISIALISASI ====================
         (async function init() {
+            applyDarkModeState(localStorage.getItem('sdn5_dark_mode') === '1');
+            applyKaryaBooksCollapse();
             loadInlineEdits();
             renderCustomMenus();
             applyEraporUrl();
