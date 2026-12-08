@@ -657,7 +657,7 @@
                     <h4 class="font-extrabold text-sm text-navy-950 flex items-center gap-2"><i data-lucide="folder-open" class="w-4 h-4 text-amber-600"></i> Dokumentasi, Buku Digital & Media Ruang Ini</h4>
                     <button onclick="openUniversalUpload('bunga-' + activeBunga, 'foto')" class="text-xs font-extrabold text-crimson-600 hover:underline">+ Upload ke Ruang Ini</button>
                 </div>
-                <div id="bunga-media-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                <div id="bunga-media-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
                 <div id="bunga-seemore-wrap" class="mt-4 text-center hidden"></div>
             </div>
         </div>
@@ -707,7 +707,7 @@
         </div>
 
         <!-- Grid Konten Berita / Kinerja / Kepsek / BOS (dengan See More) -->
-        <div id="info-hub-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <div id="info-hub-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
         <div id="info-hub-seemore" class="mt-5 text-center hidden"></div>
     </section>
 
@@ -931,7 +931,8 @@
                     </h3>
                     <button type="button" onclick="openUniversalUpload('karya-literasi', 'buku')" class="text-xs font-extrabold text-crimson-600 hover:underline cursor-pointer">+ Tambah Dokumen Karya</button>
                 </div>
-                <div id="karya-uploads-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+                <div id="karya-uploads-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+                <div id="karya-uploads-seemore" class="mt-5 text-center hidden"></div>
             </div>
         </div>
     </section>
@@ -961,7 +962,7 @@
             <span id="kegiatan-count" class="text-xs font-semibold text-slate-500"></span>
         </div>
 
-        <div id="kegiatan-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <div id="kegiatan-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
         <div id="kegiatan-seemore" class="mt-5 text-center hidden"></div>
     </section>
 
@@ -988,7 +989,7 @@
                 </div>
                 <input type="text" id="search-perpus" oninput="renderPerpus()" placeholder="Cari judul / katalog..." class="px-3 py-1.5 rounded-xl bg-navy-950 border border-slate-700 text-xs text-white w-full sm:w-56">
             </div>
-            <div id="perpus-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            <div id="perpus-grid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
             <div id="perpus-seemore" class="mt-5 text-center hidden"></div>
         </div>
     </section>
@@ -1855,7 +1856,8 @@ function doPost(e) {
             if (!isDriveConnected()) return;
             try {
                 const resp = await fetch(getScriptUrl() + '?t=' + Date.now(), { method: 'GET' });
-                const data = await resp.json();
+                const raw = await resp.json();
+                const data = Array.isArray(raw) ? raw : (Array.isArray(raw?.manifest) ? raw.manifest : (Array.isArray(raw?.items) ? raw.items : (Array.isArray(raw?.data) ? raw.data : null)));
                 if (Array.isArray(data)) {
                     remoteDriveUploads = data;
                     localStorage.setItem('sdn5_remote_drive_cache', JSON.stringify(data));
@@ -1955,11 +1957,11 @@ function doPost(e) {
                 return;
             }
             const expanded = !!bungaExpanded[activeBunga];
-            const visible = expanded ? list : list.slice(0, 2);
+            const visible = expanded ? list : list.slice(0, 4);
             grid.innerHTML = visible.map(renderUploadCard).join('');
-            if (list.length > 2) {
+            if (list.length > 4) {
                 seeMoreWrap.classList.remove('hidden');
-                seeMoreWrap.innerHTML = `<button onclick="bungaExpanded['${activeBunga}']=!bungaExpanded['${activeBunga}']; renderBunga();" class="px-4 py-2 rounded-xl bg-navy-900 text-amber-400 font-bold text-xs">${expanded ? 'See Less' : `See More (+${list.length - 2} Dokumen Lainnya)`}</button>`;
+                seeMoreWrap.innerHTML = `<button onclick="bungaExpanded['${activeBunga}']=!bungaExpanded['${activeBunga}']; renderBunga();" class="px-4 py-2 rounded-xl bg-navy-900 text-amber-400 font-bold text-xs">${expanded ? 'See Less' : `See More (+${list.length - 4} Dokumen Lainnya)`}</button>`;
             } else seeMoreWrap.classList.add('hidden');
             lucide.createIcons();
         }
@@ -1985,12 +1987,12 @@ function doPost(e) {
         function renderInfoHub() {
             const list = [...allUploads.filter(x => x.room === activeInfoTab).reverse(), ...DEFAULT_INFO_ITEMS.filter(x => x.room === activeInfoTab)];
             const expanded = !!infoExpanded[activeInfoTab];
-            const visible = expanded ? list : list.slice(0, 2);
+            const visible = expanded ? list : list.slice(0, 4);
             document.getElementById('info-hub-grid').innerHTML = visible.map(renderUploadCard).join('');
             const sm = document.getElementById('info-hub-seemore');
-            if (list.length > 2) {
+            if (list.length > 4) {
                 sm.classList.remove('hidden');
-                sm.innerHTML = `<button onclick="infoExpanded['${activeInfoTab}']=!infoExpanded['${activeInfoTab}']; renderInfoHub();" class="px-5 py-2 rounded-xl bg-navy-900 text-amber-400 font-bold text-xs">${expanded ? 'See Less' : `See More (+${list.length - 2} Lainnya)`}</button>`;
+                sm.innerHTML = `<button onclick="infoExpanded['${activeInfoTab}']=!infoExpanded['${activeInfoTab}']; renderInfoHub();" class="px-5 py-2 rounded-xl bg-navy-900 text-amber-400 font-bold text-xs">${expanded ? 'See Less' : `See More (+${list.length - 4} Dokumen Lainnya)`}</button>`;
             } else sm.classList.add('hidden');
             lucide.createIcons();
         }
@@ -2103,18 +2105,30 @@ function doPost(e) {
             if (modalLabel) modalLabel.textContent = activeName ? `${activeName} ↗` : 'Folder Pribadi PTK';
         }
 
+        let karyaUploadsShowAll = false;
         function renderKaryaUploads() {
             const wrap = document.getElementById('karya-uploads-wrap');
             const grid = document.getElementById('karya-uploads-grid');
+            const sm = document.getElementById('karya-uploads-seemore');
             if (!wrap || !grid) return;
             const items = allUploads.filter(x => x.room === 'karya-literasi').reverse();
             if (!items.length) {
                 wrap.classList.add('hidden');
                 grid.innerHTML = '';
+                if (sm) sm.classList.add('hidden');
                 return;
             }
             wrap.classList.remove('hidden');
-            grid.innerHTML = items.map(renderUploadCard).join('');
+            const vis = karyaUploadsShowAll ? items : items.slice(0, 4);
+            grid.innerHTML = vis.map(renderUploadCard).join('');
+            if (sm) {
+                if (items.length > 4) {
+                    sm.classList.remove('hidden');
+                    sm.innerHTML = `<button type="button" onclick="karyaUploadsShowAll=!karyaUploadsShowAll; renderKaryaUploads();" class="px-5 py-2 rounded-xl bg-navy-900 text-amber-400 font-bold text-xs cursor-pointer">${karyaUploadsShowAll ? 'See Less' : `See More (+${items.length - 4} Dokumen Lainnya)`}</button>`;
+                } else {
+                    sm.classList.add('hidden');
+                }
+            }
             if (window.lucide) lucide.createIcons();
         }
 
@@ -2636,11 +2650,11 @@ function doPost(e) {
             document.getElementById('kegiatan-count').textContent = `${list.length} item`;
             const grid = document.getElementById('kegiatan-grid');
             const sm = document.getElementById('kegiatan-seemore');
-            const vis = kegiatanShowAll ? list : list.slice(0, 3);
+            const vis = kegiatanShowAll ? list : list.slice(0, 4);
             grid.innerHTML = vis.map(renderUploadCard).join('');
-            if (list.length > 3) {
+            if (list.length > 4) {
                 sm.classList.remove('hidden');
-                sm.innerHTML = `<button onclick="kegiatanShowAll=!kegiatanShowAll; renderKegiatan();" class="px-5 py-2 rounded-xl bg-navy-900 text-amber-400 font-bold text-xs">${kegiatanShowAll ? 'See Less' : `See More (+${list.length - 3} Lainnya)`}</button>`;
+                sm.innerHTML = `<button onclick="kegiatanShowAll=!kegiatanShowAll; renderKegiatan();" class="px-5 py-2 rounded-xl bg-navy-900 text-amber-400 font-bold text-xs">${kegiatanShowAll ? 'See Less' : `See More (+${list.length - 4} Dokumen Lainnya)`}</button>`;
             } else sm.classList.add('hidden');
             lucide.createIcons();
         }
@@ -2664,11 +2678,11 @@ function doPost(e) {
             const list = combined.filter(x => (perpusFilter === 'all' || x.type === perpusFilter) && (!q || `${x.title} ${x.desc}`.toLowerCase().includes(q)));
             const grid = document.getElementById('perpus-grid');
             const sm = document.getElementById('perpus-seemore');
-            const vis = (perpusShowAll || q) ? list : list.slice(0, 3);
+            const vis = (perpusShowAll || q) ? list : list.slice(0, 4);
             grid.innerHTML = vis.length ? vis.map(renderUploadCard).join('') : `<div class="col-span-full bg-navy-950/60 border border-dashed border-slate-700 rounded-2xl p-8 text-center text-xs text-slate-400">Tidak ditemukan katalog yang sesuai.</div>`;
-            if (!q && list.length > 3) {
+            if (!q && list.length > 4) {
                 sm.classList.remove('hidden');
-                sm.innerHTML = `<button onclick="perpusShowAll=!perpusShowAll; renderPerpus();" class="px-5 py-2 rounded-xl bg-amber-400 text-navy-950 font-extrabold text-xs">${perpusShowAll ? 'See Less' : `See More (+${list.length - 3} Koleksi Lainnya)`}</button>`;
+                sm.innerHTML = `<button onclick="perpusShowAll=!perpusShowAll; renderPerpus();" class="px-5 py-2 rounded-xl bg-amber-400 text-navy-950 font-extrabold text-xs">${perpusShowAll ? 'See Less' : `See More (+${list.length - 4} Koleksi Lainnya)`}</button>`;
             } else sm.classList.add('hidden');
             lucide.createIcons();
         }
@@ -2963,7 +2977,7 @@ function doPost(e) {
             if (window.lucide) lucide.createIcons();
         }
 
-        // Karya Buku See More / See Less (Default ringkas 2 buku utama, See More tampilkan ke-4 buku)
+        // Karya Buku See More / See Less (Menampilkan 4 buku berdampingan dalam 1 baris penuh, tetap mempertahankan tombol See More)
         let karyaBooksExpanded = false;
         function applyKaryaBooksCollapse() {
             const grid = document.getElementById('karya-books-grid');
@@ -2971,10 +2985,11 @@ function doPost(e) {
             if (!grid || !wrap) return;
             const cards = Array.from(grid.children);
             cards.forEach((c, idx) => {
-                c.classList.toggle('hidden', !karyaBooksExpanded && idx >= 2);
+                c.classList.toggle('hidden', !karyaBooksExpanded && idx >= 4);
             });
+            const extraCount = Math.max(0, cards.length - 4);
             wrap.innerHTML = `<button type="button" onclick="toggleKaryaBooksSeeMore()" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-400 font-bold text-xs transition inline-flex items-center gap-1.5 cursor-pointer">
-                <span>${karyaBooksExpanded ? 'See Less — Ringkas Galeri Buku' : `See More — Lihat Semua ${cards.length} Buku & Piagam MURI (+${cards.length - 2})`}</span>
+                <span>${karyaBooksExpanded ? 'See Less — Ringkas Galeri Buku' : (extraCount > 0 ? `See More — Lihat Semua ${cards.length} Buku & Piagam MURI (+${extraCount})` : `See More — Semua ${cards.length} Karya Buku & Piagam MURI Ditampilkan`)}</span>
                 <i data-lucide="${karyaBooksExpanded ? 'chevron-up' : 'chevron-down'}" class="w-3.5 h-3.5"></i>
             </button>`;
             if (window.lucide) lucide.createIcons();
