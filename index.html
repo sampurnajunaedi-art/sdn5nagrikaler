@@ -1518,6 +1518,7 @@
             <div class="flex flex-wrap gap-2">
                 <button type="button" onclick="saveDriveConfig()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold cursor-pointer">Simpan & Sinkronkan Drive</button>
                 <button type="button" onclick="syncFromGoogleDrive(true)" class="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer">Muat Ulang Data Drive</button>
+                <button type="button" onclick="copyShareableSyncLink()" class="px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold cursor-pointer">Salin Link Perangkat Lain</button>
                 <button type="button" onclick="localStorage.removeItem('sdn5_gas_url'); updateDriveUI(); closeModal('modal-drive-config');" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">Mode Lokal</button>
             </div>
             <details class="border border-slate-200 rounded-xl p-3 bg-slate-50">
@@ -1783,10 +1784,25 @@ function doPost(e) {
         }
 
         const SCHOOL_DRIVE_EMAIL = 'sdn5nagrikalerweb@gmail.com';
+        // Tempel URL Web App Apps Script (https://script.google.com/macros/s/.../exec) di sini jika ingin otomatis aktif di semua perangkat tanpa pengaturan ulang:
+        const DEFAULT_GAS_WEBAPP_URL = '';
         let allUploads = [];
         let remoteDriveUploads = JSON.parse(localStorage.getItem('sdn5_remote_drive_cache') || '[]');
 
-        function getScriptUrl() { return (localStorage.getItem('sdn5_gas_url') || '').trim(); }
+        (function captureGasUrlFromQuery() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const qUrl = (params.get('gasUrl') || params.get('driveUrl') || '').trim();
+                if (/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(qUrl)) {
+                    localStorage.setItem('sdn5_gas_url', qUrl);
+                }
+            } catch (e) {}
+        })();
+
+        function getScriptUrl() {
+            const saved = (localStorage.getItem('sdn5_gas_url') || '').trim();
+            return saved || DEFAULT_GAS_WEBAPP_URL;
+        }
         function isDriveConnected() { return /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(getScriptUrl()); }
         function openDriveConfig() {
             if (!isAdminActive()) {
@@ -1811,6 +1827,16 @@ function doPost(e) {
             updateDriveUI();
             closeModal('modal-drive-config');
             await syncFromGoogleDrive(true);
+        }
+        function copyShareableSyncLink() {
+            const u = (document.getElementById('dc-url')?.value || getScriptUrl()).trim();
+            if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(u)) {
+                return alert('Masukkan dan simpan URL Web App Apps Script terlebih dahulu.');
+            }
+            const base = window.location.origin + window.location.pathname;
+            const shareUrl = `${base}?gasUrl=${encodeURIComponent(u)}`;
+            navigator.clipboard?.writeText(shareUrl);
+            alert('Tautan sinkronisasi otomatis berhasil disalin! Buka tautan ini di perangkat lain atau mode samaran agar otomatis terhubung ke Google Drive sekolah:\n\n' + shareUrl);
         }
         function updateDriveUI() {
             const on = isDriveConnected();
@@ -1845,8 +1871,13 @@ function doPost(e) {
         }
         async function refreshAllMergedUploads() {
             const localItems = await dbAll('uploads').catch(() => []);
+            const localMap = new Map();
+            localItems.forEach(it => localMap.set(it.id, it));
             const byId = new Map();
-            remoteDriveUploads.forEach(item => byId.set(item.id, item));
+            remoteDriveUploads.forEach(item => {
+                const loc = localMap.get(item.id);
+                byId.set(item.id, loc ? { ...item, blob: loc.blob, dataUrl: loc.dataUrl || item.dataUrl || '' } : item);
+            });
             localItems.forEach(item => {
                 if (!byId.has(item.id)) byId.set(item.id, item);
             });
@@ -1999,22 +2030,57 @@ function doPost(e) {
 
         // ==================== 8. UNIVERSAL CARD & MULTI-ROOM PTK UPLOAD HANDLER ====================
         const MEDIA_LOOKUP = {};
+        function extractDriveFileId(url) {
+            if (!url) return '';
+            const s = String(url);
+            let m = s.match(/\/file\/d\/([a-zA-Z0-9_-]{15,})/);
+            if (m) return m[1];
+            m = s.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+            if (m) return m[1];
+            m = s.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
+            if (m) return m[1];
+            return '';
+        }
+        function isImageItem(item, src) {
+            if (!item) return false;
+            if (item.type === 'foto') return true;
+            if (item.mimeType && String(item.mimeType).startsWith('image/')) return true;
+            if (item.fileName && /\.(jpe?g|png|gif|webp|bmp|svg|heic|avif)$/i.test(item.fileName)) return true;
+            if (src && (/^data:image\//i.test(src) || /\.(jpe?g|png|gif|webp|bmp|svg)(\?|$)/i.test(src) || /drive\.google\.com\/thumbnail/i.test(src) || /lh3\.googleusercontent\.com/i.test(src))) return true;
+            return false;
+        }
+        function resolveDisplayImageUrl(item, blobUrl) {
+            if (blobUrl) return blobUrl;
+            if (item.dataUrl && /^data:image\//i.test(item.dataUrl)) return item.dataUrl;
+            const rawSrc = item.mediaUrl || item.extUrl || '';
+            const dId = item.driveFileId || extractDriveFileId(rawSrc);
+            if (dId) return `https://drive.google.com/thumbnail?id=${dId}&sz=w1200`;
+            return rawSrc;
+        }
         function renderUploadCard(item) {
-            const blobUrl = item.blob ? URL.createObjectURL(item.blob) : '';
-            const src = blobUrl || item.mediaUrl || '';
+            let blobUrl = '';
+            try {
+                if (item.blob instanceof Blob) blobUrl = URL.createObjectURL(item.blob);
+            } catch (err) { blobUrl = ''; }
+            const rawSrc = blobUrl || item.dataUrl || item.mediaUrl || item.extUrl || '';
+            const hasImage = isImageItem(item, rawSrc);
+            const imgSrc = hasImage ? resolveDisplayImageUrl(item, blobUrl || item.dataUrl || '') : '';
+            const dId = item.driveFileId || extractDriveFileId(item.mediaUrl || item.extUrl || '');
             let mediaHtml = '';
-            if (item.type === 'foto' && src) {
-                MEDIA_LOOKUP[item.id] = { type: 'image', src, title: item.title, desc: item.desc };
-                mediaHtml = `<img src="${src}" alt="${escapeHtml(item.title)}" onclick="openMediaById('${item.id}')" class="w-full h-44 object-cover cursor-pointer hover:scale-105 transition duration-500">`;
-            } else if (item.type === 'video' && (src || item.extUrl)) {
+            if (hasImage && imgSrc) {
+                MEDIA_LOOKUP[item.id] = { type: 'image', src: imgSrc, title: item.title, desc: item.desc };
+                const fallbackAttr = dId ? ` onerror="handleDriveImgError(this,'${dId}',1200,false)"` : '';
+                mediaHtml = `<img src="${imgSrc}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer"${fallbackAttr} onclick="openMediaById('${item.id}')" class="w-full h-44 object-cover cursor-pointer hover:scale-105 transition duration-500">`;
+            } else if (item.type === 'video' && (rawSrc || item.extUrl)) {
                 const yt = (item.extUrl || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/);
                 mediaHtml = yt ? `<iframe src="https://www.youtube.com/embed/${yt[1]}" class="w-full h-44 border-0" allowfullscreen></iframe>`
-                    : (src ? `<video src="${src}" controls class="w-full h-44 bg-black object-cover"></video>` : '');
-            } else if (item.type === 'buku') {
+                    : (rawSrc ? `<video src="${rawSrc}" controls class="w-full h-44 bg-black object-cover"></video>` : '');
+            } else if (item.type === 'buku' || item.fileName) {
                 mediaHtml = `<div class="h-32 bg-navy-900 text-amber-400 flex flex-col items-center justify-center p-4"><i data-lucide="file-text" class="w-8 h-8 mb-1"></i><span class="text-[11px] font-bold truncate max-w-full">${escapeHtml(item.fileName || 'Dokumen Digital')}</span></div>`;
             }
-            const dlBtn = blobUrl ? `<a href="${blobUrl}" download="${escapeHtml(item.fileName || 'dokumen')}" class="text-blue-600 font-bold hover:underline">Unduh</a>`
-                : (item.extUrl ? `<a href="${escapeHtml(item.extUrl)}" target="_blank" class="text-blue-600 font-bold hover:underline">Buka Tautan ↗</a>` : '');
+            const dlHref = blobUrl || item.dataUrl || '';
+            const dlBtn = dlHref ? `<a href="${dlHref}" download="${escapeHtml(item.fileName || 'dokumen')}" class="text-blue-600 font-bold hover:underline">Unduh</a>`
+                : (item.extUrl ? `<a href="${escapeHtml(item.extUrl)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold hover:underline">Buka Tautan ↗</a>` : '');
             const canDel = !item.builtin && (isAdminActive() || (isPtkLoggedIn() && item.uploader === getActivePtkName()));
             const uploaderInfo = item.uploader ? `<p class="text-[10px] text-emerald-700 font-semibold mt-1.5 flex items-center gap-1"><i data-lucide="user-check" class="w-3 h-3"></i> Diunggah oleh: ${escapeHtml(item.uploader)}</p>` : '';
             return `<article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between card-hover">
@@ -2191,10 +2257,45 @@ function doPost(e) {
                 const itemsToProcess = files.length > 0 ? files : [null];
                 let uploadedToCloud = 0;
 
+                async function makeImageDataUrl(file) {
+                    return new Promise(resolve => {
+                        if (!file || !(file.type.startsWith('image/') || /\.(jpe?g|png|gif|webp|bmp)$/i.test(file.name))) return resolve('');
+                        const reader = new FileReader();
+                        reader.onload = () => {
+                            const rawDataUrl = String(reader.result || '');
+                            const img = new Image();
+                            img.onload = () => {
+                                try {
+                                    const maxSide = 1000;
+                                    let w = img.width, h = img.height;
+                                    if (w > maxSide || h > maxSide) {
+                                        if (w >= h) { h = Math.round(h * maxSide / w); w = maxSide; }
+                                        else { w = Math.round(w * maxSide / h); h = maxSide; }
+                                    }
+                                    const canvas = document.createElement('canvas');
+                                    canvas.width = w; canvas.height = h;
+                                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                                    resolve(canvas.toDataURL('image/jpeg', 0.85));
+                                } catch (err) {
+                                    resolve(rawDataUrl);
+                                }
+                            };
+                            img.onerror = () => resolve(rawDataUrl);
+                            img.src = rawDataUrl;
+                        };
+                        reader.onerror = () => resolve('');
+                        reader.readAsDataURL(file);
+                    });
+                }
+
                 for (let i = 0; i < itemsToProcess.length; i++) {
                     const f = itemsToProcess[i];
                     const itemId = 'up-' + Date.now() + '-' + i;
                     const itemTitle = itemsToProcess.length > 1 ? `${title} (${i + 1})` : title;
+                    const isFileImg = f && (f.type.startsWith('image/') || /\.(jpe?g|png|gif|webp|bmp|svg)$/i.test(f.name));
+                    const isFileVid = f && (f.type.startsWith('video/') || /\.(mp4|webm|mov|ogg)$/i.test(f.name));
+                    const effectiveType = isFileImg ? 'foto' : (isFileVid ? 'video' : type);
+                    const localDataUrl = isFileImg ? await makeImageDataUrl(f) : '';
                     let cloudRecord = null;
 
                     if (driveOn) {
@@ -2202,11 +2303,13 @@ function doPost(e) {
                             const payload = {
                                 action: 'upload',
                                 id: itemId,
-                                room, type, uploader,
+                                room,
+                                type: effectiveType,
+                                uploader,
                                 title: itemTitle,
                                 desc, date,
                                 fileName: f ? f.name : '',
-                                mimeType: f ? (f.type || 'application/octet-stream') : '',
+                                mimeType: f ? (f.type || (isFileImg ? 'image/jpeg' : 'application/octet-stream')) : '',
                                 base64Data: f ? await fileToBase64(f) : '',
                                 extUrl
                             };
@@ -2231,11 +2334,15 @@ function doPost(e) {
 
                     await dbPut('uploads', {
                         id: cloudRecord ? cloudRecord.id : itemId,
-                        room, type, uploader,
+                        room,
+                        type: effectiveType,
+                        uploader,
                         title: itemTitle,
                         desc, date,
                         blob: f || undefined,
+                        dataUrl: localDataUrl || '',
                         fileName: f ? f.name : '',
+                        mimeType: f ? (f.type || '') : '',
                         mediaUrl: cloudRecord ? cloudRecord.mediaUrl : '',
                         extUrl: cloudRecord ? cloudRecord.extUrl : extUrl,
                         driveFileId: cloudRecord ? cloudRecord.driveFileId : ''
