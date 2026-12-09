@@ -1785,7 +1785,7 @@ function doPost(e) {
 
         const SCHOOL_DRIVE_EMAIL = 'sdn5nagrikalerweb@gmail.com';
         // Tempel URL Web App Apps Script (https://script.google.com/macros/s/.../exec) di sini jika ingin otomatis aktif di semua perangkat tanpa pengaturan ulang:
-        const DEFAULT_GAS_WEBAPP_URL = '';
+        const DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxS7RFO41DKVqunh7iClpTO783CFE0I7R7n6zM3Xsowp4MbQ7ELEk27NDBWBPOVGvsfPg/exec';
         let allUploads = [];
         let remoteDriveUploads = JSON.parse(localStorage.getItem('sdn5_remote_drive_cache') || '[]');
 
@@ -1887,7 +1887,9 @@ function doPost(e) {
             if (!isDriveConnected()) return;
             try {
                 const resp = await fetch(getScriptUrl() + '?t=' + Date.now(), { method: 'GET' });
-                const raw = await resp.json();
+                const txt = await resp.text();
+                let raw = null;
+                try { raw = JSON.parse(txt); } catch (e) { throw new Error('Respon bukan JSON valid (cek akses Web App Apps Script = "Anyone")'); }
                 const data = Array.isArray(raw) ? raw : (Array.isArray(raw?.manifest) ? raw.manifest : (Array.isArray(raw?.items) ? raw.items : (Array.isArray(raw?.data) ? raw.data : null)));
                 if (Array.isArray(data)) {
                     remoteDriveUploads = data;
@@ -1899,10 +1901,12 @@ function doPost(e) {
                     renderPerpus();
                     renderKaryaUploads();
                     if (notify) alert(`Sinkronisasi Google Drive (${SCHOOL_DRIVE_EMAIL}) berhasil! ${data.length} dokumen terhubung untuk semua pengguna.`);
+                } else if (notify) {
+                    alert('Terhubung ke Web App Apps Script, namun format manifest belum berupa array dokumen.');
                 }
             } catch (err) {
                 console.warn('Sync Google Drive:', err);
-                if (notify) alert('Gagal membaca data dari URL Web App Google Drive. Pastikan izin akses Web App disetel ke "Anyone".');
+                if (notify) alert('Gagal membaca data dari URL Web App Google Drive. Pastikan izin akses Web App di Apps Script disetel ke "Who has access: Anyone" dan sudah di-deploy versi terbaru.');
             }
         }
 
